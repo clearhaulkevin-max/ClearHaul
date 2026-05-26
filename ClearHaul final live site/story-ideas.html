@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Story Animation Ideas — ClearHaul</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #04100a;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #fff;
+      padding: 40px 32px 100px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 44px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .demo {
+      position: relative;
+      height: 280px;
+      background: #071a0f;
+      overflow: hidden;
+    }
+    .dot-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    .hero-text {
+      position: absolute;
+      top: 38px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+    }
+    .hero-text .l1 { font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1.1; }
+    .hero-text .l1 em { color: #e8923b; font-style: normal; }
+    .hero-text .l2 { font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1.1; }
+    .card__meta  { padding: 14px 20px 4px; font-size: 0.6rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.28); background: #0d1f12; }
+    .card__meta .orig { color: #e8923b; }
+    .card__title { padding: 8px 20px 4px; font-size: 1rem; font-weight: 800; color: #fff; background: #0d1f12; }
+    .card__desc  { padding: 4px 20px 18px; font-size: 0.74rem; color: rgba(255,255,255,0.36); line-height: 1.65; background: #0d1f12; }
+
+    /* =====================================================
+       DEMO 2 — GARAGE DOOR REVEAL
+       ===================================================== */
+    .d2-scene {
+      position: absolute;
+      inset: 0;
+    }
+    /* Cluttered garage items behind the door */
+    .d2-junk {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 160px;
+    }
+    .d2-item {
+      position: absolute;
+      bottom: 0;
+      color: rgba(232,146,59,0.22);
+      transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+    .d2-item.gone { opacity: 0; transform: translateY(-60px) scale(0.4); }
+    /* Clean floor line */
+    .d2-floor { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: rgba(255,255,255,0.06); }
+    /* Garage door — sits on top, slides up to reveal */
+    .d2-door {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      transform: translateY(0%);
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .d2-door.open { transform: translateY(-100%); }
+    .d2-panel {
+      flex: 1;
+      border-bottom: 1px solid rgba(0,0,0,0.25);
+      background: linear-gradient(180deg, #2a3045 0%, #1e2535 100%);
+      position: relative;
+    }
+    .d2-panel::after {
+      content: '';
+      position: absolute;
+      inset: 3px 12px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    /* Door track lines */
+    .d2-track-l, .d2-track-r {
+      position: absolute; top: 0; bottom: 0; width: 6px;
+      background: #111820; z-index: 6;
+    }
+    .d2-track-l { left: 18px; }
+    .d2-track-r { right: 18px; }
+    /* Status label */
+    .d2-status {
+      position: absolute;
+      bottom: 14px; left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      z-index: 10;
+      transition: opacity 0.4s ease;
+    }
+
+    /* =====================================================
+       DEMO 3 — NEIGHBORHOOD / TRUCK DRIVES IN
+       ===================================================== */
+    .d3-scene { position: absolute; inset: 0; }
+    /* Sky gradient */
+    .d3-sky {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, #071a0f 0%, #0d2415 60%, #122b18 100%);
+    }
+    /* Ground */
+    .d3-ground {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 55px;
+      background: #0a1e0e;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    /* House silhouette */
+    .d3-house {
+      position: absolute;
+      bottom: 55px; left: 60px;
+      opacity: 0.5;
+    }
+    /* Junk on lawn — items that disappear when truck loads */
+    .d3-lawn-item {
+      position: absolute;
+      bottom: 55px;
+      transition: opacity 0.5s ease, transform 0.6s ease;
+    }
+    .d3-lawn-item.loaded { opacity: 0; transform: translateY(-30px) scale(0.3); }
+    /* Truck silhouette that drives in */
+    .d3-truck {
+      position: absolute;
+      bottom: 55px;
+      right: -240px;
+      transition: right 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .d3-truck.arrived  { right: 30px; }
+    .d3-truck.departed { right: -320px; transition: right 1.2s cubic-bezier(0.6, 0, 1, 0.6); }
+    /* Trees */
+    .d3-tree { position: absolute; bottom: 55px; opacity: 0.45; }
+
+    /* =====================================================
+       DEMO 4 — BEFORE / AFTER CURTAIN SWEEP
+       ===================================================== */
+    .d4-before {
+      position: absolute; inset: 0;
+      background: #071a0f;
+    }
+    .d4-after {
+      position: absolute; inset: 0;
+      background: #071a0f;
+      clip-path: inset(0 100% 0 0);
+      animation: curtain-sweep 6s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%   { opacity: 0.15; transform: scale(0.8); }
+      100% { opacity: 0.7;  transform: scale(1.3); }
+    }
+
+    @keyframes curtain-sweep {
+      0%   { clip-path: inset(0 100% 0 0); }
+      15%  { clip-path: inset(0 100% 0 0); }
+      55%  { clip-path: inset(0 0%   0 0); }
+      80%  { clip-path: inset(0 0%   0 0); }
+      95%  { clip-path: inset(0 100% 0 0); }
+      100% { clip-path: inset(0 100% 0 0); }
+    }
+    /* Divider line that follows the sweep */
+    .d4-divider {
+      position: absolute; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.7) 20%, rgba(255,255,255,0.7) 80%, transparent);
+      left: 0;
+      animation: divider-move 6s ease-in-out infinite;
+      z-index: 5;
+      pointer-events: none;
+    }
+    @keyframes divider-move {
+      0%   { left: 0%;   opacity: 0; }
+      15%  { left: 0%;   opacity: 0; }
+      16%  { left: 0%;   opacity: 1; }
+      55%  { left: 100%; opacity: 1; }
+      56%  { left: 100%; opacity: 0; }
+      100% { left: 0%;   opacity: 0; }
+    }
+    /* Divider handle/pill */
+    .d4-handle {
+      position: absolute;
+      top: 50%; left: -18px;
+      transform: translateY(-50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem;
+      color: #071a0f;
+      font-weight: 800;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    }
+    /* Before label */
+    .d4-label {
+      position: absolute;
+      top: 16px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      z-index: 4;
+    }
+    .d4-label-before {
+      left: 16px;
+      background: rgba(0,0,0,0.4);
+      color: rgba(255,255,255,0.55);
+    }
+    .d4-label-after {
+      right: 16px;
+      background: rgba(28,74,46,0.7);
+      color: rgba(255,255,255,0.8);
+    }
+    /* Junk items in before side */
+    .d4-before-item {
+      position: absolute;
+      border-radius: 4px;
+      background: rgba(232,146,59,0.2);
+    }
+    /* Clean items in after side */
+    .d4-after-item {
+      position: absolute;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* =====================================================
+       DEMO 5 — TIMELINE STORYBOARD
+       ===================================================== */
+    .d5-scene { position: absolute; inset: 0; }
+    .d5-timeline {
+      position: absolute;
+      bottom: 32px;
+      left: 50%; transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0;
+      z-index: 10;
+    }
+    .d5-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .d5-step.show { opacity: 1; transform: translateY(0); }
+    .d5-icon {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .d5-step.show .d5-icon {
+      animation: icon-pop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    }
+    @keyframes icon-pop {
+      0%   { transform: scale(0.6); }
+      100% { transform: scale(1); }
+    }
+    .d5-step-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+    }
+    .d5-step.show .d5-step-label { color: rgba(255,255,255,0.75); }
+    .d5-connector {
+      width: 70px;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .d5-connector-fill {
+      position: absolute;
+      inset: 0;
+      background: rgba(232,146,59,0.7);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.6s ease;
+    }
+    .d5-connector.lit .d5-connector-fill { transform: scaleX(1); }
+    /* Big result reveal */
+    .d5-result {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.85);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
+    }
+    .d5-result.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .d5-result-word {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+    .d5-result-sub {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+    /* Ambient green flash on completion */
+    .d5-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(28,74,46,0.5) 0%, transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    .d5-flash.show { opacity: 1; }
+
+    /* =====================================================
+       DEMO 7 & 8 — HOUSE ZOOM INTO INTERIOR
+       ===================================================== */
+    .d78-layer { position: absolute; inset: 0; }
+    .d7-item, .d8-item {
+      transition: opacity 0.6s ease, transform 0.72s cubic-bezier(0.4,0,0.2,1);
+    }
+    .d7-item.gone, .d8-item.gone {
+      opacity: 0 !important;
+      transform: translateY(-42px) scale(0.18) rotate(8deg) !important;
+    }
+    .d7-clean, .d8-clean {
+      opacity: 0;
+      transition: opacity 1s ease 0.4s;
+    }
+    .d7-clean.show, .d8-clean.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <h1>Hero Section — Story Animations</h1>
+
+  <div class="grid">
+
+    <!-- ── DEMO 2: GARAGE DOOR ── -->
+    <div class="card">
+      <div class="card__meta">Idea 02</div>
+      <div class="demo" id="d2">
+        <div class="dot-bg"></div>
+        <!-- Garage scene behind door -->
+        <div class="d2-scene">
+          <!-- Junk items -->
+          <div class="d2-item" id="d2-sofa" style="left:14%;bottom:2px">
+            <svg width="100" height="52" viewBox="0 0 100 52" fill="currentColor">
+              <rect x="8" y="22" width="84" height="28" rx="7"/>
+              <rect x="0" y="14" width="18" height="36" rx="5"/>
+              <rect x="82" y="14" width="18" height="36" rx="5"/>
+              <rect x="8" y="14" width="84" height="14" rx="5"/>
+            </svg>
+          </div>
+          <div class="d2-item" style="color:rgba(255,255,255,0.12);left:32%;bottom:2px">
+            <svg width="55" height="90" viewBox="0 0 55 90" fill="currentColor">
+              <rect x="4" y="56" width="47" height="32" rx="3"/>
+              <rect x="8" y="28" width="39" height="30" rx="3"/>
+              <rect x="13" y="4"  width="29" height="26" rx="3"/>
+            </svg>
+          </div>
+          <div class="d2-item" id="d2-tv" style="color:rgba(255,255,255,0.13);right:20%;bottom:2px">
+            <svg width="90" height="68" viewBox="0 0 90 68" fill="currentColor">
+              <rect x="3" y="3" width="84" height="54" rx="6"/>
+              <rect x="9" y="8" width="72" height="42" rx="3" fill="rgba(0,0,0,0.3)"/>
+              <rect x="26" y="58" width="38" height="7" rx="3"/>
+              <path d="M32 12 L22 28 L30 42" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="d2-item" id="d2-chair" style="color:rgba(232,146,59,0.22);right:6%;bottom:2px">
+            <svg width="78" height="80" viewBox="0 0 78 80" fill="currentColor">
+              <rect x="10" y="36" width="58" height="30" rx="6"/>
+              <rect x="2"  y="22" width="16" height="42" rx="5"/>
+              <rect x="60" y="22" width="16" height="42" rx="5"/>
+              <rect x="10" y="8"  width="58" height="32" rx="7"/>
+            </svg>
+          </div>
+          <div class="d2-floor"></div>
+          <!-- Wall shelf in back -->
+          <div style="position:absolute;top:30px;left:50%;transform:translateX(-50%);width:130px;height:6px;background:rgba(255,255,255,0.06);border-radius:2px;"></div>
+          <div style="position:absolute;top:36px;left:50%;transform:translateX(-50%);width:6px;height:50px;background:rgba(255,255,255,0.06);border-radius:2px;"></div>
+        </div>
+        <!-- Garage door panels -->
+        <div class="d2-door" id="d2-door">
+          <div class="d2-panel"></div>
+          <div class="d2-panel"></div>
+          <div class="d2-panel"></div>
+          <div class="d2-panel"></div>
+          <div class="d2-panel"></div>
+          <div class="d2-panel"></div>
+        </div>
+        <div class="d2-track-l"></div>
+        <div class="d2-track-r"></div>
+        <div class="d2-status" id="d2-status">Garage Cleanout · Seattle, WA</div>
+      </div>
+      <div class="card__title">The Garage Door Reveal</div>
+      <div class="card__desc">The hero opens with a garage door. It rolls up to reveal a cluttered space — items clear out one by one — then the door rolls down on a clean empty room. Loops every 14 seconds.</div>
+    </div>
+
+    <!-- ── DEMO 3: NEIGHBORHOOD / TRUCK ── -->
+    <div class="card">
+      <div class="card__meta">Idea 03 — <span class="orig">⚡ Original</span></div>
+      <div class="demo" id="d3">
+        <div class="d3-sky"></div>
+        <div class="dot-bg" style="opacity:0.4"></div>
+
+        <!-- Moon -->
+        <div style="position:absolute;top:22px;right:80px;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,0.18);box-shadow:0 0 12px rgba(255,255,255,0.1)"></div>
+        <!-- Stars -->
+        <div style="position:absolute;top:18px;left:80px;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.5)"></div>
+        <div style="position:absolute;top:32px;left:140px;width:1.5px;height:1.5px;border-radius:50%;background:rgba(255,255,255,0.4)"></div>
+        <div style="position:absolute;top:14px;right:160px;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.45)"></div>
+        <div style="position:absolute;top:40px;right:220px;width:1px;height:1px;border-radius:50%;background:rgba(255,255,255,0.35)"></div>
+
+        <!-- Trees (left) -->
+        <div class="d3-tree" style="left:12px">
+          <svg width="32" height="90" viewBox="0 0 32 90" fill="none">
+            <polygon points="16,5 30,55 2,55" fill="rgba(10,40,15,0.9)"/>
+            <polygon points="16,25 28,68 4,68" fill="rgba(12,48,18,0.9)"/>
+            <rect x="13" y="68" width="6" height="22" rx="2" fill="rgba(255,255,255,0.08)"/>
+          </svg>
+        </div>
+        <div class="d3-tree" style="left:38px;bottom:62px">
+          <svg width="24" height="70" viewBox="0 0 24 70" fill="none">
+            <polygon points="12,4 24,44 0,44" fill="rgba(10,40,15,0.85)"/>
+            <polygon points="12,20 22,54 2,54" fill="rgba(12,48,18,0.85)"/>
+            <rect x="10" y="54" width="4" height="16" rx="2" fill="rgba(255,255,255,0.07)"/>
+          </svg>
+        </div>
+
+        <!-- House -->
+        <div class="d3-house">
+          <svg width="160" height="130" viewBox="0 0 160 130" fill="none">
+            <!-- Roof -->
+            <polygon points="80,8 152,62 8,62" fill="rgba(20,35,25,0.95)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <!-- Body -->
+            <rect x="18" y="60" width="124" height="70" fill="rgba(18,32,20,0.95)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <!-- Door -->
+            <rect x="64" y="88" width="32" height="42" rx="2" fill="rgba(255,255,255,0.07)"/>
+            <circle cx="92" cy="110" r="2.5" fill="rgba(255,255,255,0.2)"/>
+            <!-- Windows -->
+            <rect x="26" y="72" width="28" height="22" rx="2" fill="rgba(232,146,59,0.18)"/>
+            <rect x="106" y="72" width="28" height="22" rx="2" fill="rgba(232,146,59,0.18)"/>
+            <!-- Window panes -->
+            <line x1="40" y1="72" x2="40" y2="94" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <line x1="26" y1="83" x2="54" y2="83" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <line x1="120" y1="72" x2="120" y2="94" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+            <line x1="106" y1="83" x2="134" y2="83" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- Junk on lawn -->
+        <div class="d3-lawn-item" id="d3-sofa" style="left:200px;color:rgba(232,146,59,0.28)">
+          <svg width="72" height="40" viewBox="0 0 72 40" fill="currentColor">
+            <rect x="6" y="16" width="60" height="22" rx="5"/>
+            <rect x="0" y="10" width="12" height="28" rx="4"/>
+            <rect x="60" y="10" width="12" height="28" rx="4"/>
+            <rect x="6" y="10" width="60" height="10" rx="4"/>
+          </svg>
+        </div>
+        <div class="d3-lawn-item" id="d3-boxes" style="left:286px;color:rgba(255,255,255,0.14)">
+          <svg width="40" height="60" viewBox="0 0 40 60" fill="currentColor">
+            <rect x="2" y="36" width="36" height="22" rx="2"/>
+            <rect x="5" y="18" width="30" height="20" rx="2"/>
+            <rect x="9" y="4"  width="22" height="16" rx="2"/>
+          </svg>
+        </div>
+        <div class="d3-lawn-item" id="d3-lamp" style="left:338px;color:rgba(255,255,255,0.1)">
+          <svg width="20" height="70" viewBox="0 0 20 70" fill="currentColor">
+            <ellipse cx="10" cy="16" rx="9" ry="6"/>
+            <rect x="9" y="20" width="2" height="42" rx="1"/>
+            <ellipse cx="10" cy="65" rx="7" ry="4"/>
+          </svg>
+        </div>
+
+        <!-- Ground -->
+        <div class="d3-ground">
+          <!-- Driveway -->
+          <div style="position:absolute;left:50px;top:0;width:100px;height:55px;background:rgba(255,255,255,0.03);border-left:1px solid rgba(255,255,255,0.04);border-right:1px solid rgba(255,255,255,0.04)"></div>
+        </div>
+
+        <!-- ClearHaul Truck -->
+        <div class="d3-truck" id="d3-truck">
+          <svg width="200" height="80" viewBox="0 0 200 80" fill="none">
+            <!-- Truck body -->
+            <rect x="0" y="10" width="140" height="55" rx="3" fill="#1e2535"/>
+            <rect x="0" y="10" width="140" height="8" fill="rgba(255,255,255,0.08)"/>
+            <!-- Cargo box -->
+            <rect x="2" y="18" width="136" height="45" rx="2" fill="#252d3e"/>
+            <!-- CLEARHAUL text -->
+            <text x="70" y="46" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.25)" font-family="system-ui" font-weight="700" letter-spacing="3">CLEARHAUL</text>
+            <!-- Cab -->
+            <rect x="140" y="22" width="56" height="43" rx="4" fill="#1e2535"/>
+            <rect x="146" y="26" width="38" height="26" rx="2" fill="rgba(100,160,255,0.12)"/>
+            <rect x="184" y="28" width="10" height="22" rx="2" fill="rgba(100,160,255,0.08)"/>
+            <!-- Windshield reflection -->
+            <line x1="150" y1="28" x2="158" y2="50" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <!-- Headlight -->
+            <rect x="190" y="36" width="8" height="10" rx="2" fill="rgba(255,220,100,0.6)"/>
+            <!-- Tail light -->
+            <rect x="0" y="20" width="4" height="16" rx="1" fill="rgba(220,40,40,0.8)"/>
+            <!-- Wheels -->
+            <circle cx="38" cy="65" r="14" fill="#111820" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+            <circle cx="38" cy="65" r="7" fill="#1e2535"/>
+            <circle cx="38" cy="65" r="3" fill="rgba(255,255,255,0.1)"/>
+            <circle cx="155" cy="65" r="14" fill="#111820" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+            <circle cx="155" cy="65" r="7" fill="#1e2535"/>
+            <circle cx="155" cy="65" r="3" fill="rgba(255,255,255,0.1)"/>
+          </svg>
+        </div>
+        <div class="d2-status" id="d3-status" style="z-index:10">ClearHaul · Serving Washington State</div>
+      </div>
+      <div class="card__title">The Neighborhood</div>
+      <div class="card__desc">A nighttime neighborhood scene. Junk sits on the lawn. A ClearHaul truck drives in, loads everything up, and drives away leaving a clean yard. The whole customer journey — silently in the background.</div>
+    </div>
+
+    <!-- ── DEMO 4: CURTAIN SWEEP ── -->
+    <div class="card">
+      <div class="card__meta">Idea 04 — <span class="orig">⚡ Original</span></div>
+      <div class="demo" id="d4">
+        <!-- BEFORE side (left) -->
+        <div class="d4-before">
+          <div class="dot-bg"></div>
+          <!-- Junk silhouettes -->
+          <div class="d4-before-item" style="width:80px;height:36px;bottom:50px;left:40px;border-radius:8px;position:absolute"></div>
+          <div class="d4-before-item" style="width:36px;height:55px;bottom:50px;left:140px;position:absolute"></div>
+          <div class="d4-before-item" style="width:8px;height:70px;bottom:50px;left:200px;border-radius:4px;background:rgba(255,255,255,0.1);position:absolute"></div>
+          <div class="d4-before-item" style="width:65px;height:44px;bottom:50px;left:240px;position:absolute"></div>
+          <div class="d4-before-item" style="width:70px;height:40px;bottom:50px;right:30px;border-radius:6px;position:absolute;background:rgba(232,146,59,0.18)"></div>
+          <!-- Messy floor line -->
+          <div style="position:absolute;bottom:48px;left:0;right:0;height:1px;background:rgba(255,255,255,0.06)"></div>
+          <div class="d4-label d4-label-before">Before</div>
+        </div>
+
+        <!-- AFTER side (right — revealed by curtain) -->
+        <div class="d4-after">
+          <div class="dot-bg" style="background-image:radial-gradient(circle,rgba(255,255,255,0.09) 1px,transparent 1px)"></div>
+          <!-- Clean organized items (subtle) -->
+          <div class="d4-after-item" style="width:90px;height:8px;bottom:130px;left:60px;position:absolute"></div>
+          <div class="d4-after-item" style="width:90px;height:8px;bottom:110px;left:60px;position:absolute"></div>
+          <div class="d4-after-item" style="width:90px;height:8px;bottom:90px;left:60px;position:absolute;"></div>
+          <div style="position:absolute;bottom:90px;left:58px;width:4px;height:52px;background:rgba(255,255,255,0.06);border-radius:2px"></div>
+          <div style="position:absolute;bottom:90px;left:152px;width:4px;height:52px;background:rgba(255,255,255,0.06);border-radius:2px"></div>
+          <!-- Green ambient glow -->
+          <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 60%,rgba(28,74,46,0.25) 0%,transparent 70%);pointer-events:none"></div>
+          <!-- Clean floor -->
+          <div style="position:absolute;bottom:48px;left:0;right:0;height:1px;background:rgba(255,255,255,0.1)"></div>
+          <div class="d4-label d4-label-after">After</div>
+        </div>
+
+        <!-- Animated divider line -->
+        <div class="d4-divider">
+          <div class="d4-handle">↔</div>
+        </div>
+
+        <!-- Hero text on top -->
+        <div class="hero-text" style="top:42px">
+          <div class="l1">We <em>Haul.</em></div>
+          <div class="l2">You Relax.</div>
+        </div>
+      </div>
+      <div class="card__title">Before / After Curtain Sweep</div>
+      <div class="card__desc">A curtain line sweeps across the hero revealing the "after" — clean space — from beneath the "before" — clutter. The metaphor is immediate and visceral. No scrolling needed.</div>
+    </div>
+
+    <!-- ── DEMO 5: TIMELINE ── -->
+    <div class="card">
+      <div class="card__meta">Idea 05 — <span class="orig">⚡ Original</span></div>
+      <div class="demo" id="d5">
+        <div class="dot-bg"></div>
+        <div class="d5-flash" id="d5-flash"></div>
+
+        <!-- Headline — hides when result shows -->
+        <div class="hero-text" id="d5-headline" style="top:30px;transition:opacity 0.5s ease">
+          <div class="l1">We <em>Haul.</em></div>
+          <div class="l2">You Relax.</div>
+        </div>
+
+        <!-- Big result word -->
+        <div class="d5-result" id="d5-result">
+          <div class="d5-result-word">Gone.</div>
+          <div class="d5-result-sub">In just a few hours</div>
+        </div>
+
+        <!-- Timeline steps -->
+        <div class="d5-timeline">
+          <div class="d5-step" id="d5-s1">
+            <div class="d5-icon">📞</div>
+            <div class="d5-step-label">You Call</div>
+          </div>
+          <div class="d5-connector" id="d5-c1"><div class="d5-connector-fill"></div></div>
+          <div class="d5-step" id="d5-s2">
+            <div class="d5-icon">🚛</div>
+            <div class="d5-step-label">We Arrive</div>
+          </div>
+          <div class="d5-connector" id="d5-c2"><div class="d5-connector-fill"></div></div>
+          <div class="d5-step" id="d5-s3">
+            <div class="d5-icon">✨</div>
+            <div class="d5-step-label">It's Gone</div>
+          </div>
+        </div>
+      </div>
+      <div class="card__title">The Timeline Storyboard</div>
+      <div class="card__desc">Three steps animate in sequence — You Call → We Arrive → It's Gone — then the big "Gone." reveal fires. Tells the entire customer journey in under 5 seconds.</div>
+    </div>
+
+  </div>
+
+  <!-- ── IDEA 6: HOUSE EXTERIOR — full-width spotlight ── -->
+  <div style="max-width:1100px;margin:24px auto 0;">
+    <div class="card">
+      <div class="card__meta">Idea 06 — <span class="orig">⚡ New</span></div>
+      <div class="demo" id="d6" style="height:340px">
+
+        <!-- Night sky -->
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,#040f08 0%,#071a0f 55%,#0a1e0e 100%)"></div>
+        <div class="dot-bg" style="opacity:0.5"></div>
+
+        <!-- Stars -->
+        <div style="position:absolute;top:14px;left:12%;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.55);animation:twinkle 2.8s ease-in-out infinite alternate"></div>
+        <div style="position:absolute;top:28px;left:28%;width:1.5px;height:1.5px;border-radius:50%;background:rgba(255,255,255,0.4);animation:twinkle 3.6s ease-in-out infinite alternate;animation-delay:.8s"></div>
+        <div style="position:absolute;top:10px;left:55%;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.5);animation:twinkle 2.2s ease-in-out infinite alternate;animation-delay:1.4s"></div>
+        <div style="position:absolute;top:32px;left:70%;width:1.5px;height:1.5px;border-radius:50%;background:rgba(255,255,255,0.38);animation:twinkle 4s ease-in-out infinite alternate;animation-delay:.3s"></div>
+        <div style="position:absolute;top:18px;left:85%;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.48);animation:twinkle 3.1s ease-in-out infinite alternate;animation-delay:1.1s"></div>
+        <div style="position:absolute;top:8px;left:42%;width:1px;height:1px;border-radius:50%;background:rgba(255,255,255,0.3);animation:twinkle 3.9s ease-in-out infinite alternate;animation-delay:2s"></div>
+
+        <!-- Moon -->
+        <div style="position:absolute;top:18px;right:12%;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.22);box-shadow:0 0 18px rgba(255,255,255,0.12)"></div>
+
+        <!-- Trees left -->
+        <div style="position:absolute;bottom:80px;left:2%">
+          <svg width="55" height="160" viewBox="0 0 55 160" fill="none">
+            <polygon points="27,6 52,80 2,80" fill="rgba(8,30,12,0.95)"/>
+            <polygon points="27,40 50,100 4,100" fill="rgba(10,36,14,0.95)"/>
+            <polygon points="27,70 48,122 6,122" fill="rgba(12,40,16,0.95)"/>
+            <rect x="23" y="122" width="9" height="38" rx="3" fill="rgba(255,255,255,0.07)"/>
+          </svg>
+        </div>
+        <div style="position:absolute;bottom:80px;left:7%">
+          <svg width="38" height="120" viewBox="0 0 38 120" fill="none">
+            <polygon points="19,5 36,60 2,60" fill="rgba(8,28,11,0.9)"/>
+            <polygon points="19,32 34,80 4,80" fill="rgba(10,34,13,0.9)"/>
+            <rect x="16" y="80" width="6" height="30" rx="2" fill="rgba(255,255,255,0.06)"/>
+          </svg>
+        </div>
+
+        <!-- Trees right -->
+        <div style="position:absolute;bottom:80px;right:2%">
+          <svg width="50" height="150" viewBox="0 0 50 150" fill="none">
+            <polygon points="25,5 48,75 2,75" fill="rgba(8,30,12,0.95)"/>
+            <polygon points="25,38 46,95 4,95" fill="rgba(10,36,14,0.95)"/>
+            <polygon points="25,65 44,115 6,115" fill="rgba(12,40,16,0.95)"/>
+            <rect x="21" y="115" width="8" height="35" rx="3" fill="rgba(255,255,255,0.07)"/>
+          </svg>
+        </div>
+        <div style="position:absolute;bottom:80px;right:7%">
+          <svg width="36" height="110" viewBox="0 0 36 110" fill="none">
+            <polygon points="18,4 34,56 2,56" fill="rgba(8,28,11,0.9)"/>
+            <polygon points="18,30 32,76 4,76" fill="rgba(10,34,13,0.9)"/>
+            <rect x="15" y="76" width="6" height="28" rx="2" fill="rgba(255,255,255,0.06)"/>
+          </svg>
+        </div>
+
+        <!-- HOUSE -->
+        <div style="position:absolute;bottom:78px;left:50%;transform:translateX(-50%)" id="d6-house">
+          <svg width="380" height="220" viewBox="0 0 380 220" fill="none">
+            <!-- Roof shadow/depth -->
+            <polygon points="190,8 372,110 8,110" fill="rgba(10,20,14,0.6)"/>
+            <!-- Roof -->
+            <polygon points="190,12 368,110 12,110" fill="#111e16" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <!-- Chimney -->
+            <rect x="270" y="38" width="20" height="50" rx="2" fill="#141f18" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <rect x="266" y="35" width="28" height="6" rx="2" fill="#1a2820"/>
+            <!-- House body -->
+            <rect x="18" y="108" width="344" height="112" fill="#0e1a11" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <!-- Siding lines -->
+            <line x1="18" y1="124" x2="362" y2="124" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+            <line x1="18" y1="140" x2="362" y2="140" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+            <line x1="18" y1="156" x2="362" y2="156" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+            <line x1="18" y1="172" x2="362" y2="172" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+            <line x1="18" y1="188" x2="362" y2="188" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+            <!-- Left window -->
+            <rect x="38" y="118" width="72" height="56" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+            <line x1="74" y1="118" x2="74" y2="174" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line x1="38" y1="146" x2="110" y2="146" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <!-- Left window warm glow (lit up) -->
+            <rect id="d6-win-l" x="39" y="119" width="70" height="54" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 1s ease"/>
+            <!-- Right window -->
+            <rect x="270" y="118" width="72" height="56" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+            <line x1="306" y1="118" x2="306" y2="174" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line x1="270" y1="146" x2="342" y2="146" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <!-- Right window warm glow -->
+            <rect id="d6-win-r" x="271" y="119" width="70" height="54" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 1s ease"/>
+            <!-- Door frame -->
+            <rect x="155" y="130" width="70" height="90" rx="3" fill="#0c1610" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
+            <!-- Door interior glow (visible when open) -->
+            <rect id="d6-door-glow" x="156" y="131" width="68" height="88" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 0.8s ease"/>
+            <!-- Door panel (closes the opening, swings away) -->
+            <rect id="d6-door-panel" x="155" y="130" width="70" height="90" rx="3" fill="#1a2820" stroke="rgba(255,255,255,0.12)" stroke-width="1" style="transform-origin:155px 175px;transition:transform 1s cubic-bezier(0.4,0,0.2,1)"/>
+            <!-- Door knob -->
+            <circle id="d6-knob" cx="218" cy="180" r="4" fill="rgba(232,146,59,0.7)" style="transition:opacity 0.3s ease"/>
+            <!-- Steps -->
+            <rect x="144" y="218" width="92" height="8" rx="2" fill="#131c16" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <!-- Porch light -->
+            <circle cx="190" cy="126" r="5" fill="rgba(232,146,59,0.15)" id="d6-porch-light"/>
+            <circle cx="190" cy="126" r="3" fill="rgba(232,146,59,0.3)"/>
+          </svg>
+        </div>
+
+        <!-- Junk on front lawn -->
+        <div id="d6-sofa" style="position:absolute;bottom:80px;left:14%;color:rgba(232,146,59,0.28);transition:opacity .6s ease,transform .7s cubic-bezier(.4,0,.2,1)">
+          <svg width="88" height="46" viewBox="0 0 88 46" fill="currentColor">
+            <rect x="6" y="18" width="76" height="26" rx="7"/><rect x="0" y="12" width="16" height="32" rx="5"/>
+            <rect x="72" y="12" width="16" height="32" rx="5"/><rect x="6" y="12" width="76" height="13" rx="5"/>
+          </svg>
+        </div>
+        <div id="d6-boxes" style="position:absolute;bottom:80px;left:20%;color:rgba(255,255,255,0.14);transition:opacity .6s ease,transform .7s cubic-bezier(.4,0,.2,1)">
+          <svg width="44" height="68" viewBox="0 0 44 68" fill="currentColor">
+            <rect x="2" y="42" width="40" height="24" rx="2"/><rect x="5" y="20" width="34" height="24" rx="2"/>
+            <rect x="9" y="2"  width="26" height="20" rx="2"/>
+          </svg>
+        </div>
+        <div id="d6-lamp" style="position:absolute;bottom:80px;right:22%;color:rgba(255,255,255,0.12);transition:opacity .6s ease,transform .7s cubic-bezier(.4,0,.2,1)">
+          <svg width="18" height="80" viewBox="0 0 18 80" fill="currentColor">
+            <ellipse cx="9" cy="18" rx="8" ry="6"/><rect x="8" y="22" width="2" height="52" rx="1"/>
+            <ellipse cx="9" cy="77" rx="6" ry="4"/>
+          </svg>
+        </div>
+        <div id="d6-tv" style="position:absolute;bottom:80px;right:14%;color:rgba(255,255,255,0.13);transition:opacity .6s ease,transform .7s cubic-bezier(.4,0,.2,1)">
+          <svg width="72" height="54" viewBox="0 0 72 54" fill="currentColor">
+            <rect x="2" y="2" width="68" height="44" rx="5"/><rect x="7" y="7" width="58" height="32" rx="3" fill="rgba(0,0,0,0.35)"/>
+            <rect x="20" y="47" width="32" height="6" rx="2"/>
+            <path d="M18 10 L12 22 L18 34" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div id="d6-pile" style="position:absolute;bottom:80px;right:28%;color:rgba(255,255,255,0.1);transition:opacity .6s ease,transform .7s cubic-bezier(.4,0,.2,1)">
+          <svg width="52" height="38" viewBox="0 0 52 38" fill="currentColor">
+            <rect x="0" y="22" width="22" height="16" rx="2"/><rect x="18" y="14" width="18" height="24" rx="2"/>
+            <rect x="33" y="20" width="19" height="18" rx="2"/><rect x="4" y="12" width="16" height="12" rx="2" opacity=".7"/>
+          </svg>
+        </div>
+
+        <!-- Lawn -->
+        <div style="position:absolute;bottom:0;left:0;right:0;height:82px;background:#08140a;border-top:1px solid rgba(255,255,255,0.06)"></div>
+        <!-- Driveway / path -->
+        <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:96px;height:80px;background:rgba(255,255,255,0.025);border-left:1px solid rgba(255,255,255,0.04);border-right:1px solid rgba(255,255,255,0.04)"></div>
+
+        <!-- Status label -->
+        <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:.56rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.22);white-space:nowrap;z-index:10" id="d6-status">Your home. Reclaimed.</div>
+
+      </div>
+      <div class="card__title">The House Exterior</div>
+      <div class="card__desc">The front door of a home swings open. Junk piled on the lawn disappears one by one. Windows light up warm. The house is left clean, calm, and glowing. Loops every 12 seconds — tells the transformation story without a single word.</div>
+    </div>
+  </div>
+
+  <!-- ── IDEA 7: HOUSE → ZOOM → STRAIGHT-ON LIVING ROOM ── -->
+  <div style="max-width:1100px;margin:24px auto 0;">
+    <div class="card">
+      <div class="card__meta">Idea 07 — <span class="orig">⚡ New</span></div>
+      <div class="demo" id="d7" style="height:340px">
+
+        <!-- ░ EXTERIOR ░ -->
+        <div class="d78-layer" id="d7-ext" style="transition:transform 1.5s cubic-bezier(0.4,0,0.2,1),opacity 0.55s ease;transform-origin:50% 66%;">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,#040f08 0%,#071a0f 55%,#0a1e0e 100%)"></div>
+          <div class="dot-bg" style="opacity:0.5"></div>
+          <!-- Stars -->
+          <div style="position:absolute;top:14px;left:12%;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.55);animation:twinkle 2.8s ease-in-out infinite alternate"></div>
+          <div style="position:absolute;top:28px;left:28%;width:1.5px;height:1.5px;border-radius:50%;background:rgba(255,255,255,0.4);animation:twinkle 3.6s ease-in-out infinite alternate;animation-delay:.8s"></div>
+          <div style="position:absolute;top:10px;left:55%;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.5);animation:twinkle 2.2s ease-in-out infinite alternate;animation-delay:1.4s"></div>
+          <div style="position:absolute;top:32px;left:70%;width:1.5px;height:1.5px;border-radius:50%;background:rgba(255,255,255,0.38);animation:twinkle 4s ease-in-out infinite alternate;animation-delay:.3s"></div>
+          <div style="position:absolute;top:18px;left:85%;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.48);animation:twinkle 3.1s ease-in-out infinite alternate;animation-delay:1.1s"></div>
+          <!-- Moon -->
+          <div style="position:absolute;top:18px;right:12%;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.22);box-shadow:0 0 18px rgba(255,255,255,0.12)"></div>
+          <!-- Trees left -->
+          <div style="position:absolute;bottom:80px;left:2%"><svg width="55" height="160" viewBox="0 0 55 160" fill="none"><polygon points="27,6 52,80 2,80" fill="rgba(8,30,12,0.95)"/><polygon points="27,40 50,100 4,100" fill="rgba(10,36,14,0.95)"/><polygon points="27,70 48,122 6,122" fill="rgba(12,40,16,0.95)"/><rect x="23" y="122" width="9" height="38" rx="3" fill="rgba(255,255,255,0.07)"/></svg></div>
+          <div style="position:absolute;bottom:80px;left:7%"><svg width="38" height="120" viewBox="0 0 38 120" fill="none"><polygon points="19,5 36,60 2,60" fill="rgba(8,28,11,0.9)"/><polygon points="19,32 34,80 4,80" fill="rgba(10,34,13,0.9)"/><rect x="16" y="80" width="6" height="30" rx="2" fill="rgba(255,255,255,0.06)"/></svg></div>
+          <!-- Trees right -->
+          <div style="position:absolute;bottom:80px;right:2%"><svg width="50" height="150" viewBox="0 0 50 150" fill="none"><polygon points="25,5 48,75 2,75" fill="rgba(8,30,12,0.95)"/><polygon points="25,38 46,95 4,95" fill="rgba(10,36,14,0.95)"/><polygon points="25,65 44,115 6,115" fill="rgba(12,40,16,0.95)"/><rect x="21" y="115" width="8" height="35" rx="3" fill="rgba(255,255,255,0.07)"/></svg></div>
+          <div style="position:absolute;bottom:80px;right:7%"><svg width="36" height="110" viewBox="0 0 36 110" fill="none"><polygon points="18,4 34,56 2,56" fill="rgba(8,28,11,0.9)"/><polygon points="18,30 32,76 4,76" fill="rgba(10,34,13,0.9)"/><rect x="15" y="76" width="6" height="28" rx="2" fill="rgba(255,255,255,0.06)"/></svg></div>
+          <!-- House (no junk) -->
+          <div style="position:absolute;bottom:78px;left:50%;transform:translateX(-50%)">
+            <svg width="380" height="220" viewBox="0 0 380 220" fill="none">
+              <polygon points="190,8 372,110 8,110" fill="rgba(10,20,14,0.6)"/>
+              <polygon points="190,12 368,110 12,110" fill="#111e16" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <rect x="270" y="38" width="20" height="50" rx="2" fill="#141f18" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <rect x="266" y="35" width="28" height="6" rx="2" fill="#1a2820"/>
+              <rect x="18" y="108" width="344" height="112" fill="#0e1a11" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <line x1="18" y1="124" x2="362" y2="124" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <line x1="18" y1="140" x2="362" y2="140" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <line x1="18" y1="156" x2="362" y2="156" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <line x1="18" y1="172" x2="362" y2="172" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <rect x="38" y="118" width="72" height="56" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+              <line x1="74" y1="118" x2="74" y2="174" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="38" y1="146" x2="110" y2="146" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <rect id="d7-win-l" x="39" y="119" width="70" height="54" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 1s ease"/>
+              <rect x="270" y="118" width="72" height="56" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+              <line x1="306" y1="118" x2="306" y2="174" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="270" y1="146" x2="342" y2="146" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <rect id="d7-win-r" x="271" y="119" width="70" height="54" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 1s ease"/>
+              <rect x="155" y="130" width="70" height="90" rx="3" fill="#0c1610" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
+              <rect id="d7-door-glow" x="156" y="131" width="68" height="88" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 0.8s ease"/>
+              <rect id="d7-door-panel" x="155" y="130" width="70" height="90" rx="3" fill="#1a2820" stroke="rgba(255,255,255,0.12)" stroke-width="1" style="transform-origin:155px 175px;transition:transform 1s cubic-bezier(0.4,0,0.2,1)"/>
+              <circle id="d7-knob" cx="218" cy="180" r="4" fill="rgba(232,146,59,0.7)" style="transition:opacity 0.3s ease"/>
+              <rect x="144" y="218" width="92" height="8" rx="2" fill="#131c16" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <circle cx="190" cy="126" r="5" fill="rgba(232,146,59,0.15)" id="d7-porch-light"/>
+              <circle cx="190" cy="126" r="3" fill="rgba(232,146,59,0.3)"/>
+            </svg>
+          </div>
+          <!-- Lawn -->
+          <div style="position:absolute;bottom:0;left:0;right:0;height:82px;background:#08140a;border-top:1px solid rgba(255,255,255,0.06)"></div>
+          <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:96px;height:80px;background:rgba(255,255,255,0.025);border-left:1px solid rgba(255,255,255,0.04);border-right:1px solid rgba(255,255,255,0.04)"></div>
+        </div>
+
+        <!-- ░ INTERIOR — straight-on living room ░ -->
+        <div class="d78-layer" id="d7-int" style="opacity:0;transition:opacity 0.7s ease;background:#09120b;display:flex;align-items:stretch;">
+          <svg viewBox="0 0 580 260" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="none">
+            <!-- Back wall -->
+            <rect x="0" y="0" width="580" height="260" fill="#09120b"/>
+            <rect x="0" y="0" width="580" height="5" fill="rgba(255,255,255,0.04)"/>
+            <!-- Subtle wall panels -->
+            <line x1="0" y1="60" x2="580" y2="60" stroke="rgba(255,255,255,0.02)" stroke-width="1"/>
+            <!-- Floor -->
+            <rect x="0" y="200" width="580" height="60" fill="#060e07"/>
+            <rect x="0" y="198" width="580" height="4" fill="rgba(255,255,255,0.07)"/>
+
+            <!-- ── PERMANENT FURNITURE (always visible) ── -->
+
+            <!-- Rug -->
+            <ellipse cx="290" cy="208" rx="170" ry="13" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+            <!-- Couch — clean, neutral -->
+            <rect x="168" y="160" width="244" height="36" rx="7" fill="rgba(255,255,255,0.11)"/>
+            <rect x="168" y="138" width="244" height="26" rx="6" fill="rgba(255,255,255,0.09)"/>
+            <rect x="161" y="135" width="21" height="61" rx="6" fill="rgba(255,255,255,0.10)"/>
+            <rect x="398" y="135" width="21" height="61" rx="6" fill="rgba(255,255,255,0.10)"/>
+            <line x1="248" y1="138" x2="248" y2="196" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/>
+            <line x1="332" y1="138" x2="332" y2="196" stroke="rgba(0,0,0,0.12)" stroke-width="1.5"/>
+
+            <!-- Coffee table -->
+            <rect x="224" y="192" width="132" height="8" rx="3" fill="rgba(255,255,255,0.08)"/>
+            <rect x="228" y="200" width="4" height="10" rx="1" fill="rgba(255,255,255,0.05)"/>
+            <rect x="352" y="200" width="4" height="10" rx="1" fill="rgba(255,255,255,0.05)"/>
+
+            <!-- Bookshelf — right wall -->
+            <rect x="460" y="58" width="90" height="140" rx="3" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <line x1="460" y1="100" x2="550" y2="100" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <line x1="460" y1="140" x2="550" y2="140" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <!-- book spines row 1 -->
+            <rect x="466" y="64" width="8" height="32" rx="1" fill="rgba(232,146,59,0.18)"/>
+            <rect x="476" y="68" width="6" height="28" rx="1" fill="rgba(255,255,255,0.08)"/>
+            <rect x="484" y="65" width="9" height="31" rx="1" fill="rgba(255,255,255,0.06)"/>
+            <rect x="495" y="70" width="7" height="26" rx="1" fill="rgba(232,146,59,0.1)"/>
+            <!-- book spines row 2 -->
+            <rect x="466" y="106" width="7" height="28" rx="1" fill="rgba(255,255,255,0.07)"/>
+            <rect x="475" y="108" width="9" height="26" rx="1" fill="rgba(232,146,59,0.12)"/>
+            <rect x="486" y="105" width="6" height="29" rx="1" fill="rgba(255,255,255,0.06)"/>
+
+            <!-- Framed art — center wall -->
+            <rect x="242" y="36" width="96" height="66" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>
+            <rect x="250" y="44" width="80" height="50" rx="2" fill="rgba(255,255,255,0.03)"/>
+
+            <!-- Clean floor lamp (right, stays) -->
+            <ellipse cx="530" cy="62" rx="18" ry="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+            <rect x="528" y="70" width="3" height="128" rx="1" fill="rgba(255,255,255,0.05)"/>
+            <ellipse cx="529" cy="200" rx="10" ry="4" fill="rgba(255,255,255,0.05)"/>
+
+            <!-- ── JUNK ITEMS (d7-item — fly away) ── -->
+
+            <!-- Stacked moving boxes (left side) -->
+            <g id="d7-boxes" class="d7-item">
+              <rect x="32" y="155" width="52" height="43" rx="2" fill="rgba(255,255,255,0.11)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <rect x="38" y="121" width="44" height="36" rx="2" fill="rgba(255,255,255,0.09)"/>
+              <rect x="43" y="96" width="34" height="27" rx="2" fill="rgba(255,255,255,0.08)"/>
+              <line x1="32" y1="177" x2="84" y2="177" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="58" y1="155" x2="58" y2="198" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <line x1="38" y1="140" x2="82" y2="140" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            </g>
+
+            <!-- Old TV on floor (no stand, just propped) -->
+            <g id="d7-tv" class="d7-item">
+              <rect x="104" y="144" width="78" height="54" rx="4" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.11)" stroke-width="1"/>
+              <rect x="110" y="150" width="66" height="40" rx="2" fill="rgba(0,0,0,0.35)"/>
+              <line x1="113" y1="153" x2="122" y2="168" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+              <!-- propped angle — small rect under one edge -->
+              <rect x="104" y="196" width="14" height="4" rx="1" fill="rgba(255,255,255,0.06)"/>
+            </g>
+
+            <!-- Junk pile — between couch and bookshelf -->
+            <g id="d7-pile" class="d7-item">
+              <rect x="424" y="172" width="28" height="26" rx="2" fill="rgba(255,255,255,0.09)"/>
+              <rect x="430" y="154" width="22" height="20" rx="2" fill="rgba(255,255,255,0.08)"/>
+              <rect x="416" y="184" width="20" height="14" rx="2" fill="rgba(255,255,255,0.07)"/>
+              <rect x="446" y="178" width="14" height="20" rx="2" fill="rgba(255,255,255,0.07)"/>
+            </g>
+
+            <!-- Bag / clutter on couch cushion -->
+            <g id="d7-bag" class="d7-item">
+              <rect x="304" y="130" width="48" height="36" rx="5" fill="rgba(232,146,59,0.16)"/>
+              <rect x="316" y="124" width="24" height="8" rx="3" fill="rgba(232,146,59,0.12)"/>
+              <line x1="316" y1="148" x2="352" y2="148" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>
+            </g>
+
+          </svg>
+          <!-- Ambient warm glow when clean -->
+          <div id="d7-int-glow" style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 80%,rgba(232,146,59,0.05) 0%,transparent 70%);opacity:0;transition:opacity 1s ease;pointer-events:none"></div>
+        </div>
+
+        <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:.56rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.22);white-space:nowrap;z-index:20" id="d7-status">Your home. Reclaimed.</div>
+      </div>
+      <div class="card__title">Zoom In — Living Room View</div>
+      <div class="card__desc">Door opens, camera zooms through the doorway into a straight-on living room. Clutter disappears piece by piece — couch, boxes, TV, lamp. The room is left clean and calm. Camera pulls back outside.</div>
+    </div>
+  </div>
+
+  <!-- ── IDEA 8: HOUSE → ZOOM → DOLLHOUSE CROSS-SECTION ── -->
+  <div style="max-width:1100px;margin:24px auto 0;">
+    <div class="card">
+      <div class="card__meta">Idea 08 — <span class="orig">⚡ New</span></div>
+      <div class="demo" id="d8" style="height:340px">
+
+        <!-- ░ EXTERIOR ░ -->
+        <div class="d78-layer" id="d8-ext" style="transition:transform 1.5s cubic-bezier(0.4,0,0.2,1),opacity 0.55s ease;transform-origin:50% 66%;">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,#040f08 0%,#071a0f 55%,#0a1e0e 100%)"></div>
+          <div class="dot-bg" style="opacity:0.5"></div>
+          <div style="position:absolute;top:14px;left:12%;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.55);animation:twinkle 2.8s ease-in-out infinite alternate"></div>
+          <div style="position:absolute;top:28px;left:28%;width:1.5px;height:1.5px;border-radius:50%;background:rgba(255,255,255,0.4);animation:twinkle 3.6s ease-in-out infinite alternate;animation-delay:.8s"></div>
+          <div style="position:absolute;top:10px;left:55%;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.5);animation:twinkle 2.2s ease-in-out infinite alternate;animation-delay:1.4s"></div>
+          <div style="position:absolute;top:32px;left:70%;width:1.5px;height:1.5px;border-radius:50%;background:rgba(255,255,255,0.38);animation:twinkle 4s ease-in-out infinite alternate;animation-delay:.3s"></div>
+          <div style="position:absolute;top:18px;left:85%;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,0.48);animation:twinkle 3.1s ease-in-out infinite alternate;animation-delay:1.1s"></div>
+          <div style="position:absolute;top:18px;right:12%;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,0.22);box-shadow:0 0 18px rgba(255,255,255,0.12)"></div>
+          <div style="position:absolute;bottom:80px;left:2%"><svg width="55" height="160" viewBox="0 0 55 160" fill="none"><polygon points="27,6 52,80 2,80" fill="rgba(8,30,12,0.95)"/><polygon points="27,40 50,100 4,100" fill="rgba(10,36,14,0.95)"/><polygon points="27,70 48,122 6,122" fill="rgba(12,40,16,0.95)"/><rect x="23" y="122" width="9" height="38" rx="3" fill="rgba(255,255,255,0.07)"/></svg></div>
+          <div style="position:absolute;bottom:80px;right:2%"><svg width="50" height="150" viewBox="0 0 50 150" fill="none"><polygon points="25,5 48,75 2,75" fill="rgba(8,30,12,0.95)"/><polygon points="25,38 46,95 4,95" fill="rgba(10,36,14,0.95)"/><polygon points="25,65 44,115 6,115" fill="rgba(12,40,16,0.95)"/><rect x="21" y="115" width="8" height="35" rx="3" fill="rgba(255,255,255,0.07)"/></svg></div>
+          <!-- House exterior -->
+          <div style="position:absolute;bottom:78px;left:50%;transform:translateX(-50%)">
+            <svg width="380" height="220" viewBox="0 0 380 220" fill="none">
+              <polygon points="190,8 372,110 8,110" fill="rgba(10,20,14,0.6)"/>
+              <polygon points="190,12 368,110 12,110" fill="#111e16" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <rect x="270" y="38" width="20" height="50" rx="2" fill="#141f18"/>
+              <rect x="266" y="35" width="28" height="6" rx="2" fill="#1a2820"/>
+              <rect x="18" y="108" width="344" height="112" fill="#0e1a11" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+              <line x1="18" y1="124" x2="362" y2="124" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <line x1="18" y1="140" x2="362" y2="140" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <line x1="18" y1="156" x2="362" y2="156" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <line x1="18" y1="172" x2="362" y2="172" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+              <rect x="38" y="118" width="72" height="56" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+              <line x1="74" y1="118" x2="74" y2="174" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="38" y1="146" x2="110" y2="146" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <rect id="d8-win-l" x="39" y="119" width="70" height="54" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 1s ease"/>
+              <rect x="270" y="118" width="72" height="56" rx="3" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+              <line x1="306" y1="118" x2="306" y2="174" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <line x1="270" y1="146" x2="342" y2="146" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <rect id="d8-win-r" x="271" y="119" width="70" height="54" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 1s ease"/>
+              <rect x="155" y="130" width="70" height="90" rx="3" fill="#0c1610" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
+              <rect id="d8-door-glow" x="156" y="131" width="68" height="88" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 0.8s ease"/>
+              <rect id="d8-door-panel" x="155" y="130" width="70" height="90" rx="3" fill="#1a2820" stroke="rgba(255,255,255,0.12)" stroke-width="1" style="transform-origin:155px 175px;transition:transform 1s cubic-bezier(0.4,0,0.2,1)"/>
+              <circle id="d8-knob" cx="218" cy="180" r="4" fill="rgba(232,146,59,0.7)" style="transition:opacity 0.3s ease"/>
+              <rect x="144" y="218" width="92" height="8" rx="2" fill="#131c16"/>
+              <circle cx="190" cy="126" r="5" fill="rgba(232,146,59,0.15)" id="d8-porch-light"/>
+              <circle cx="190" cy="126" r="3" fill="rgba(232,146,59,0.3)"/>
+            </svg>
+          </div>
+          <div style="position:absolute;bottom:0;left:0;right:0;height:82px;background:#08140a;border-top:1px solid rgba(255,255,255,0.06)"></div>
+          <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:96px;height:80px;background:rgba(255,255,255,0.025);border-left:1px solid rgba(255,255,255,0.04);border-right:1px solid rgba(255,255,255,0.04)"></div>
+        </div>
+
+        <!-- ░ INTERIOR — dollhouse cross-section ░ -->
+        <div class="d78-layer" id="d8-int" style="opacity:0;transition:opacity 0.7s ease;background:#07100a;">
+          <svg viewBox="0 0 580 260" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="none">
+            <!-- House cross-section outline -->
+            <rect x="40" y="8" width="500" height="244" rx="4" fill="#07100a" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+
+            <!-- ROOF triangle inside cross-section -->
+            <polygon points="290,14 536,70 44,70" fill="#0c1810" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+
+            <!-- ── UPSTAIRS ── (y: 70–158) -->
+            <rect x="40" y="70" width="500" height="88" fill="#0a1610"/>
+            <!-- floor divider -->
+            <rect x="40" y="155" width="500" height="5" fill="#0d1e12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+
+            <!-- Upstairs: Bed -->
+            <g id="d8-bed" class="d8-item">
+              <!-- bed frame -->
+              <rect x="60" y="88" width="130" height="60" rx="4" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+              <!-- headboard -->
+              <rect x="60" y="82" width="130" height="16" rx="3" fill="rgba(255,255,255,0.1)"/>
+              <!-- pillows -->
+              <rect x="68" y="92" width="40" height="26" rx="4" fill="rgba(255,255,255,0.12)"/>
+              <rect x="116" y="92" width="40" height="26" rx="4" fill="rgba(255,255,255,0.10)"/>
+              <!-- blanket -->
+              <rect x="66" y="118" width="116" height="24" rx="3" fill="rgba(232,146,59,0.12)"/>
+            </g>
+
+            <!-- Upstairs: Wardrobe -->
+            <g id="d8-wardrobe" class="d8-item">
+              <rect x="210" y="76" width="54" height="76" rx="3" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+              <!-- wardrobe doors -->
+              <line x1="237" y1="76" x2="237" y2="152" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+              <circle cx="231" cy="115" r="3" fill="rgba(255,255,255,0.15)"/>
+              <circle cx="243" cy="115" r="3" fill="rgba(255,255,255,0.15)"/>
+            </g>
+
+            <!-- Upstairs: Boxes stacked -->
+            <g id="d8-up-boxes" class="d8-item">
+              <rect x="420" y="120" width="90" height="32" rx="2" fill="rgba(255,255,255,0.09)"/>
+              <rect x="428" y="94" width="76" height="28" rx="2" fill="rgba(255,255,255,0.08)"/>
+              <rect x="434" y="74" width="62" height="22" rx="2" fill="rgba(255,255,255,0.07)"/>
+            </g>
+
+            <!-- Upstairs window -->
+            <rect x="330" y="84" width="60" height="44" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+            <line x1="360" y1="84" x2="360" y2="128" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <line x1="330" y1="106" x2="390" y2="106" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <rect id="d8-up-win" x="331" y="85" width="58" height="42" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 1s ease"/>
+
+            <!-- ── GROUND FLOOR ── (y: 160–252) -->
+            <rect x="40" y="160" width="500" height="92" fill="#09130b"/>
+            <!-- ground floor floor -->
+            <rect x="40" y="248" width="500" height="4" rx="2" fill="rgba(255,255,255,0.06)"/>
+
+            <!-- Ground floor: Couch -->
+            <g id="d8-couch" class="d8-item">
+              <rect x="80" y="200" width="180" height="40" rx="6" fill="rgba(232,146,59,0.18)"/>
+              <rect x="80" y="182" width="180" height="22" rx="5" fill="rgba(232,146,59,0.13)"/>
+              <rect x="73" y="180" width="18" height="60" rx="5" fill="rgba(232,146,59,0.15)"/>
+              <rect x="249" y="180" width="18" height="60" rx="5" fill="rgba(232,146,59,0.15)"/>
+            </g>
+
+            <!-- Ground floor: TV + stand -->
+            <g id="d8-tv" class="d8-item">
+              <rect x="340" y="184" width="110" height="68" rx="4" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <rect x="346" y="190" width="98" height="54" rx="2" fill="rgba(0,0,0,0.3)"/>
+              <rect x="381" y="252" width="42" height="5" rx="2" fill="rgba(255,255,255,0.07)"/>
+            </g>
+
+            <!-- Ground floor: Junk pile -->
+            <g id="d8-pile" class="d8-item">
+              <rect x="280" y="218" width="44" height="24" rx="2" fill="rgba(255,255,255,0.08)"/>
+              <rect x="286" y="204" width="34" height="16" rx="2" fill="rgba(255,255,255,0.07)"/>
+            </g>
+
+            <!-- Ground floor window -->
+            <rect x="460" y="174" width="60" height="44" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+            <line x1="490" y1="174" x2="490" y2="218" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <line x1="460" y1="196" x2="520" y2="196" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+            <rect id="d8-lo-win" x="461" y="175" width="58" height="42" rx="2" fill="rgba(232,146,59,0)" style="transition:fill 1s ease"/>
+
+            <!-- Door (ground floor centre) -->
+            <rect x="244" y="168" width="52" height="80" rx="3" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+            <circle cx="291" cy="210" r="3" fill="rgba(255,255,255,0.12)"/>
+
+            <!-- Clean plant (ground floor, appears after) -->
+            <g id="d8-plant" class="d8-clean">
+              <rect x="68" y="200" width="7" height="44" rx="3" fill="rgba(80,140,60,0.3)"/>
+              <ellipse cx="71" cy="194" rx="16" ry="22" fill="rgba(60,120,45,0.22)"/>
+            </g>
+
+            <!-- Section labels -->
+            <text x="290" y="50" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.14)" font-family="system-ui" font-weight="700" letter-spacing="3">UPSTAIRS</text>
+            <text x="290" y="248" text-anchor="middle" font-size="7" fill="rgba(255,255,255,0.12)" font-family="system-ui" font-weight="700" letter-spacing="3">GROUND FLOOR</text>
+          </svg>
+        </div>
+
+        <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:.56rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.22);white-space:nowrap;z-index:20" id="d8-status">Your home. Reclaimed.</div>
+      </div>
+      <div class="card__title">Zoom In — Dollhouse Cross-Section</div>
+      <div class="card__desc">Door opens, camera zooms through and the house front wall peels away revealing a full cross-section — upstairs and ground floor visible at once. Junk clears room by room until both floors are clean.</div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+
+    /* ─────────────────────────────────────────
+       DEMO 2 — GARAGE DOOR
+    ───────────────────────────────────────── */
+    function runGarage() {
+      var door     = document.getElementById('d2-door');
+      var status   = document.getElementById('d2-status');
+      var sofa     = document.getElementById('d2-sofa');
+      var tv       = document.getElementById('d2-tv');
+      var chair    = document.getElementById('d2-chair');
+      var boxes    = door.parentElement.querySelector('[style*="32%"]');
+
+      var seq = [
+        [0,    function(){ door.classList.add('open'); status.style.opacity = '0'; }],
+        [1400, function(){ sofa.classList.add('gone'); }],
+        [2200, function(){ tv.classList.add('gone'); }],
+        [3000, function(){ chair.classList.add('gone'); }],
+        [3800, function(){ /* boxes gone */ door.parentElement.querySelectorAll('.d2-item').forEach(function(el){ el.classList.add('gone'); }); }],
+        [5000, function(){ door.classList.remove('open'); status.style.opacity = ''; }],
+        [6400, function(){
+          door.parentElement.querySelectorAll('.d2-item').forEach(function(el){ el.classList.remove('gone'); });
+        }],
+      ];
+
+      seq.forEach(function(s){ setTimeout(s[1], s[0]); });
+      setTimeout(runGarage, 8000);
+    }
+    setTimeout(runGarage, 600);
+
+
+    /* ─────────────────────────────────────────
+       DEMO 3 — NEIGHBORHOOD TRUCK
+    ───────────────────────────────────────── */
+    function runNeighborhood() {
+      var truck  = document.getElementById('d3-truck');
+      var sofa   = document.getElementById('d3-sofa');
+      var boxes  = document.getElementById('d3-boxes');
+      var lamp   = document.getElementById('d3-lamp');
+
+      var seq = [
+        [0,    function(){ truck.classList.remove('departed'); truck.classList.add('arrived'); }],
+        [1800, function(){ sofa.classList.add('loaded'); }],
+        [2600, function(){ boxes.classList.add('loaded'); }],
+        [3200, function(){ lamp.classList.add('loaded'); }],
+        [4200, function(){ truck.classList.remove('arrived'); truck.classList.add('departed'); }],
+        [5800, function(){
+          truck.classList.remove('departed');
+          sofa.classList.remove('loaded');
+          boxes.classList.remove('loaded');
+          lamp.classList.remove('loaded');
+        }],
+      ];
+      seq.forEach(function(s){ setTimeout(s[1], s[0]); });
+      setTimeout(runNeighborhood, 8000);
+    }
+    setTimeout(runNeighborhood, 800);
+
+
+    /* ─────────────────────────────────────────
+       DEMO 5 — TIMELINE
+    ───────────────────────────────────────── */
+    function runTimeline() {
+      var s1      = document.getElementById('d5-s1');
+      var s2      = document.getElementById('d5-s2');
+      var s3      = document.getElementById('d5-s3');
+      var c1      = document.getElementById('d5-c1');
+      var c2      = document.getElementById('d5-c2');
+      var result  = document.getElementById('d5-result');
+      var flash   = document.getElementById('d5-flash');
+      var headline= document.getElementById('d5-headline');
+
+      // reset
+      [s1,s2,s3].forEach(function(e){ e.classList.remove('show'); });
+      [c1,c2].forEach(function(e){ e.classList.remove('lit'); });
+      result.classList.remove('show');
+      flash.classList.remove('show');
+      headline.style.opacity = '';
+
+      var seq = [
+        [400,  function(){ s1.classList.add('show'); }],
+        [1400, function(){ c1.classList.add('lit'); }],
+        [1900, function(){ s2.classList.add('show'); }],
+        [2900, function(){ c2.classList.add('lit'); }],
+        [3400, function(){ s3.classList.add('show'); }],
+        [4200, function(){ headline.style.opacity = '0'; result.classList.add('show'); flash.classList.add('show'); }],
+        [6000, function(){ result.classList.remove('show'); flash.classList.remove('show'); headline.style.opacity = ''; }],
+      ];
+      seq.forEach(function(s){ setTimeout(s[1], s[0]); });
+      setTimeout(runTimeline, 8000);
+    }
+    setTimeout(runTimeline, 400);
+
+    /* ─────────────────────────────────────────
+       DEMO 6 — HOUSE EXTERIOR
+    ───────────────────────────────────────── */
+    function runHouse() {
+      var doorPanel  = document.getElementById('d6-door-panel');
+      var doorGlow   = document.getElementById('d6-door-glow');
+      var knob       = document.getElementById('d6-knob');
+      var winL       = document.getElementById('d6-win-l');
+      var winR       = document.getElementById('d6-win-r');
+      var porchLight = document.getElementById('d6-porch-light');
+      var sofa       = document.getElementById('d6-sofa');
+      var boxes      = document.getElementById('d6-boxes');
+      var lamp       = document.getElementById('d6-lamp');
+      var tv         = document.getElementById('d6-tv');
+      var pile       = document.getElementById('d6-pile');
+
+      function resetAll() {
+        doorPanel.style.transform   = 'scaleX(1)';
+        doorGlow.style.fill         = 'rgba(232,146,59,0)';
+        knob.style.opacity          = '1';
+        winL.style.fill             = 'rgba(232,146,59,0)';
+        winR.style.fill             = 'rgba(232,146,59,0)';
+        porchLight.style.fill       = 'rgba(232,146,59,0.15)';
+        [sofa,boxes,lamp,tv,pile].forEach(function(el) {
+          el.style.opacity  = '1';
+          el.style.transform = 'none';
+        });
+      }
+
+      function flyAway(el, delay) {
+        setTimeout(function() {
+          el.style.opacity   = '0';
+          el.style.transform = 'translateY(-55px) scale(0.2) rotate(12deg)';
+        }, delay);
+      }
+
+      resetAll();
+
+      var seq = [
+        /* door swings open */
+        [600,  function() {
+          doorPanel.style.transform = 'scaleX(0.04)';
+          knob.style.opacity = '0';
+          doorGlow.style.fill = 'rgba(232,146,59,0.55)';
+        }],
+        /* porch light brightens */
+        [900, function() {
+          porchLight.style.fill = 'rgba(232,146,59,0.55)';
+        }],
+        /* junk flies away one by one */
+        [1400, function() { flyAway(sofa,  0);    }],
+        [2000, function() { flyAway(boxes, 0);    }],
+        [2600, function() { flyAway(lamp,  0);    }],
+        [3200, function() { flyAway(tv,    0);    }],
+        [3800, function() { flyAway(pile,  0);    }],
+        /* windows light up warm — house is alive */
+        [4400, function() {
+          winL.style.fill = 'rgba(232,146,59,0.22)';
+          winR.style.fill = 'rgba(232,146,59,0.22)';
+        }],
+        /* door closes */
+        [5600, function() {
+          doorPanel.style.transform = 'scaleX(1)';
+          doorGlow.style.fill = 'rgba(232,146,59,0)';
+          setTimeout(function() { knob.style.opacity = '1'; }, 800);
+        }],
+        /* hold the clean state, then reset */
+        [8500, resetAll],
+      ];
+
+      seq.forEach(function(s) { setTimeout(s[1], s[0]); });
+      setTimeout(runHouse, 10500);
+    }
+
+    setTimeout(runHouse, 500);
+
+
+    /* ─────────────────────────────────────────
+       DEMO 7 — HOUSE → ZOOM → LIVING ROOM (plays once)
+    ───────────────────────────────────────── */
+    function runHouse7() {
+      var ext       = document.getElementById('d7-ext');
+      var interior  = document.getElementById('d7-int');
+      var intGlow   = document.getElementById('d7-int-glow');
+      var doorPanel = document.getElementById('d7-door-panel');
+      var doorGlow  = document.getElementById('d7-door-glow');
+      var knob      = document.getElementById('d7-knob');
+      var winL      = document.getElementById('d7-win-l');
+      var winR      = document.getElementById('d7-win-r');
+      /* junk items only — permanent furniture is not in this list */
+      var junk = ['d7-boxes','d7-tv','d7-pile','d7-bag'].map(function(id){ return document.getElementById(id); });
+
+      function zoomOut() {
+        /* fade interior out then pull camera back through the door */
+        interior.style.opacity = '0';
+        setTimeout(function(){
+          ext.style.transition = 'none';
+          ext.style.transform  = 'scale(7)';
+          ext.style.opacity    = '0';
+          requestAnimationFrame(function(){ requestAnimationFrame(function(){
+            ext.style.transition = 'transform 1.6s cubic-bezier(0.4,0,0.2,1),opacity 0.8s ease';
+            ext.style.transform  = 'scale(1)';
+            ext.style.opacity    = '1';
+            /* windows glow warm on clean exterior */
+            winL.style.fill = 'rgba(232,146,59,0.22)';
+            winR.style.fill = 'rgba(232,146,59,0.22)';
+          }); });
+        }, 400);
+      }
+
+      /* door opens → zoom in → interior fades in → junk clears one by one
+         → as last piece finishes its transition, immediately zoom back out
+         → door closes → done (no loop) */
+      var seq = [
+        [600,  function(){ doorPanel.style.transform = 'scaleX(0.04)'; knob.style.opacity = '0'; doorGlow.style.fill = 'rgba(232,146,59,0.6)'; }],
+        [1500, function(){ ext.style.transform = 'scale(7)'; ext.style.opacity = '0'; }],
+        [2100, function(){ interior.style.opacity = '1'; }],
+        /* junk disappears piece by piece */
+        [2900, function(){ if(junk[0]) junk[0].classList.add('gone'); }],
+        [3600, function(){ if(junk[1]) junk[1].classList.add('gone'); }],
+        [4200, function(){ if(junk[2]) junk[2].classList.add('gone'); }],
+        /* last item — zoom out fires as soon as its transition completes (~720ms) */
+        [4800, function(){ if(junk[3]) junk[3].classList.add('gone'); }],
+        [5520, function(){ intGlow.style.opacity = '1'; zoomOut(); }],
+        /* door closes after camera is back outside */
+        [7300, function(){ doorPanel.style.transform = 'scaleX(1)'; doorGlow.style.fill = 'rgba(232,146,59,0)'; setTimeout(function(){ knob.style.opacity = '1'; }, 900); }],
+        /* animation complete — hold clean state forever */
+      ];
+
+      seq.forEach(function(s){ setTimeout(s[1], s[0]); });
+      /* no loop — plays once */
+    }
+    setTimeout(runHouse7, 700);
+
+
+    /* ─────────────────────────────────────────
+       DEMO 8 — HOUSE → ZOOM → DOLLHOUSE
+    ───────────────────────────────────────── */
+    function runHouse8() {
+      var ext       = document.getElementById('d8-ext');
+      var interior  = document.getElementById('d8-int');
+      var doorPanel = document.getElementById('d8-door-panel');
+      var doorGlow  = document.getElementById('d8-door-glow');
+      var knob      = document.getElementById('d8-knob');
+      var winL      = document.getElementById('d8-win-l');
+      var winR      = document.getElementById('d8-win-r');
+      var upWin     = document.getElementById('d8-up-win');
+      var loWin     = document.getElementById('d8-lo-win');
+      var plant     = document.getElementById('d8-plant');
+      /* upstairs then ground floor in order */
+      var items = ['d8-bed','d8-wardrobe','d8-up-boxes','d8-couch','d8-tv','d8-pile'].map(function(id){ return document.getElementById(id); });
+
+      function resetAll() {
+        ext.style.transition = 'none';
+        ext.style.transform  = 'scale(1)';
+        ext.style.opacity    = '1';
+        interior.style.transition = 'none';
+        interior.style.opacity    = '0';
+        doorPanel.style.transform = 'scaleX(1)';
+        knob.style.opacity        = '1';
+        doorGlow.style.fill       = 'rgba(232,146,59,0)';
+        winL.style.fill           = 'rgba(232,146,59,0)';
+        winR.style.fill           = 'rgba(232,146,59,0)';
+        upWin.style.fill          = 'rgba(232,146,59,0)';
+        loWin.style.fill          = 'rgba(232,146,59,0)';
+        plant.classList.remove('show');
+        items.forEach(function(el){ if(el){ el.classList.remove('gone'); } });
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          ext.style.transition      = 'transform 1.5s cubic-bezier(0.4,0,0.2,1),opacity 0.55s ease';
+          interior.style.transition = 'opacity 0.7s ease';
+        }); });
+      }
+
+      resetAll();
+
+      var seq = [
+        [600,  function(){ doorPanel.style.transform = 'scaleX(0.04)'; knob.style.opacity = '0'; doorGlow.style.fill = 'rgba(232,146,59,0.6)'; }],
+        [1500, function(){ ext.style.transform = 'scale(7)'; ext.style.opacity = '0'; }],
+        [2100, function(){ interior.style.opacity = '1'; }],
+        /* clear upstairs first */
+        [2900, function(){ if(items[0]) items[0].classList.add('gone'); }],
+        [3500, function(){ if(items[1]) items[1].classList.add('gone'); }],
+        [4100, function(){ if(items[2]) items[2].classList.add('gone'); }],
+        /* upstairs windows glow clean */
+        [4700, function(){ upWin.style.fill = 'rgba(232,146,59,0.22)'; }],
+        /* now ground floor */
+        [5200, function(){ if(items[3]) items[3].classList.add('gone'); }],
+        [5900, function(){ if(items[4]) items[4].classList.add('gone'); }],
+        [6500, function(){ if(items[5]) items[5].classList.add('gone'); }],
+        /* ground floor clean */
+        [7100, function(){ loWin.style.fill = 'rgba(232,146,59,0.22)'; plant.classList.add('show'); }],
+        /* zoom back out */
+        [7900, function(){
+          interior.style.opacity = '0';
+          setTimeout(function(){
+            ext.style.transition = 'none';
+            ext.style.transform  = 'scale(7)';
+            ext.style.opacity    = '0';
+            requestAnimationFrame(function(){ requestAnimationFrame(function(){
+              ext.style.transition = 'transform 1.5s cubic-bezier(0.4,0,0.2,1),opacity 0.7s ease';
+              ext.style.transform  = 'scale(1)';
+              ext.style.opacity    = '1';
+              winL.style.fill = 'rgba(232,146,59,0.22)';
+              winR.style.fill = 'rgba(232,146,59,0.22)';
+            }); });
+          }, 450);
+        }],
+        [9500, function(){ doorPanel.style.transform = 'scaleX(1)'; doorGlow.style.fill = 'rgba(232,146,59,0)'; setTimeout(function(){ knob.style.opacity = '1'; }, 800); }],
+        [11200, resetAll],
+      ];
+
+      seq.forEach(function(s){ setTimeout(s[1], s[0]); });
+      setTimeout(runHouse8, 13000);
+    }
+    setTimeout(runHouse8, 900);
+
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meet Kevin Abdelsayed — the owner behind ClearHaul. Veteran, theology student, and believer in giving back. Based in Washington State." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.clearhaul.com/about.html" />
+  <meta name="theme-color" content="#1c4a2e" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="About Kevin — ClearHaul Junk Removal" />
+  <meta property="og:description" content="Not a franchise. Just Kevin. The story behind ClearHaul and why giving back is part of every job." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.clearhaul.com/about.html" />
+  <meta property="og:site_name" content="ClearHaul" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'><rect width='34' height='34' rx='9' fill='%231c4a2e'/><path d='M7 23h20M7 17H20M7 11H13' stroke='%23e8923b' stroke-width='2.4' stroke-linecap='round'/><path d='M23 11l4 6H20V11H23Z' fill='%23e8923b'/><circle cx='22' cy='23' r='2.2' fill='%23e8923b'/><circle cx='13.5' cy='23' r='2.2' fill='%23e8923b'/></svg>" />
+
+  <title>About Kevin — ClearHaul</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --clr-green-950: #071a0f;
+      --clr-green-900: #0d2b1a;
+      --clr-green-800: #1c4a2e;
+      --clr-green-700: #27623d;
+      --clr-green-400: #4a9e6b;
+      --clr-green-300: #6dbf8a;
+      --clr-green-200: #a3cdb4;
+      --clr-green-100: #d1e8da;
+      --clr-amber:     #e8923b;
+      --clr-white:     #f5f7f5;
+      --font-display:  'Plus Jakarta Sans', sans-serif;
+      --font-body:     'Inter', sans-serif;
+      --r-lg: 12px;
+      --r-xl: 20px;
+      --r-full: 9999px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--clr-green-950);
+      color: rgba(255,255,255,0.80);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7,26,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 0 1.5rem;
+    }
+    .nav__inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .nav__logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--clr-white);
+      flex-shrink: 0;
+    }
+    .nav__logo-text {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-word-haul { color: var(--clr-amber); }
+    .logo-divider {
+      display: inline-block;
+      width: 1px;
+      height: 1rem;
+      background: rgba(255,255,255,0.22);
+    }
+    .logo-tagline {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clr-green-200);
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+    }
+    .nav__link {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav__link:hover,
+    .nav__link--active { color: var(--clr-white); background: rgba(255,255,255,0.06); }
+    .nav__cta {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--clr-amber);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--r-full);
+      transition: opacity 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav__cta:hover { opacity: 0.88; }
+    @media (max-width: 700px) {
+      .nav__links { display: none; }
+    }
+
+    /* ── Hero ── */
+    .about-hero {
+      padding: 5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(39,98,61,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .about-hero__tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--clr-amber);
+      margin-bottom: 1.25rem;
+    }
+    .about-hero__title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      color: var(--clr-white);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+    }
+    .about-hero__title span { color: var(--clr-amber); }
+    .about-hero__sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Content ── */
+    .about-content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+    }
+
+    /* Photo placeholder */
+    .about-photo-wrap {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto 3.5rem;
+      position: relative;
+    }
+    .about-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--r-xl);
+      background: linear-gradient(160deg, var(--clr-green-800) 0%, var(--clr-green-900) 100%);
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .about-photo-placeholder span {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(5rem, 18vw, 8rem);
+      color: rgba(255,255,255,0.06);
+      letter-spacing: -0.04em;
+      user-select: none;
+    }
+    /* When Kevin adds a real photo, swap out the placeholder above for:
+       <img src="images/kevin.jpg" alt="Kevin Abdelsayed, owner of ClearHaul"
+            class="about-photo" width="480" height="600" loading="eager" />
+    */
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--r-xl);
+      object-fit: cover;
+      display: block;
+    }
+    .about-photo-badge {
+      position: absolute;
+      bottom: 20px;
+      left: -10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--clr-green-900);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 40px;
+      padding: 8px 16px 8px 12px;
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--clr-amber);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      white-space: nowrap;
+    }
+
+    /* Story text */
+    .about-body {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.8;
+      margin-bottom: 1.4rem;
+    }
+    .about-body em {
+      color: var(--clr-green-200);
+      font-style: normal;
+      font-weight: 500;
+    }
+    .about-body:last-of-type { margin-bottom: 0; }
+
+    /* Pull quote */
+    .about-quote {
+      position: relative;
+      margin: 2.5rem 0;
+      padding: 1.25rem 1.5rem;
+      background: rgba(232,146,59,0.06);
+      border-left: 3px solid var(--clr-amber);
+      border-radius: 0 var(--r-lg) var(--r-lg) 0;
+    }
+    .about-quote::before {
+      content: '\201C';
+      position: absolute;
+      top: -10px;
+      left: 1rem;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--clr-amber);
+      opacity: 0.4;
+      font-family: Georgia, serif;
+    }
+    .about-quote p {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--clr-green-100);
+      line-height: 1.5;
+      margin: 0;
+      font-style: italic;
+    }
+
+    /* Divider */
+    .about-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      margin: 3rem 0;
+    }
+
+    /* Pillars */
+    .about-pillars {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    @media (min-width: 560px) {
+      .about-pillars { grid-template-columns: repeat(3, 1fr); }
+    }
+    .about-pillar {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--r-lg);
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .about-pillar__icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(39,98,61,0.4);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem;
+      color: var(--clr-amber);
+    }
+    .about-pillar__label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--clr-white);
+      margin-bottom: 0.35rem;
+    }
+    .about-pillar__desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.50);
+      line-height: 1.5;
+    }
+
+    /* CTA block */
+    .about-cta-block {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--r-xl);
+    }
+    .about-cta-block h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      color: var(--clr-white);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .about-cta-block p {
+      color: rgba(255,255,255,0.50);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--r-full);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .btn--amber { background: var(--clr-amber); color: #fff; }
+
+    /* Footer */
+    .page-footer {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .page-footer p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.30);
+      margin-bottom: 0.5rem;
+    }
+    .page-footer a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-size: 0.8rem;
+      margin: 0 0.5rem;
+    }
+    .page-footer a:hover { color: var(--clr-amber); }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ── -->
+  <nav class="nav" aria-label="Site navigation">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="ClearHaul — back to homepage">
+        <svg width="72" height="32" viewBox="0 0 160 72" fill="none" aria-hidden="true">
+          <rect x="2" y="18" width="96" height="44" rx="4" fill="#1c4a2e" stroke="#2d7a4f" stroke-width="1.5"/>
+          <line x1="18" y1="26" x2="82" y2="26" stroke="#e8923b" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="18" y1="34" x2="70" y2="34" stroke="#e8923b" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="18" y1="42" x2="60" y2="42" stroke="#e8923b" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="30" y="10" width="18" height="10" rx="1" fill="#374151" opacity="0.6"/>
+          <rect x="54" y="8" width="12" height="12" rx="1" fill="#374151" opacity="0.5"/>
+          <path d="M98 40 L98 18 L120 18 L140 38 L140 62 L98 62 Z" fill="#27623d" stroke="#2d7a4f" stroke-width="1.5"/>
+          <path d="M102 24 L102 38 L128 38 L116 24 Z" fill="#0d2b1a" opacity="0.8"/>
+          <rect x="138" y="44" width="10" height="6" rx="2" fill="#fbbf24" opacity="0.9"/>
+          <circle cx="28"  cy="64" r="8" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+          <circle cx="28"  cy="64" r="3" fill="#4b5563"/>
+          <circle cx="72"  cy="64" r="8" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+          <circle cx="72"  cy="64" r="3" fill="#4b5563"/>
+          <circle cx="120" cy="64" r="8" fill="#1f2937" stroke="#374151" stroke-width="2"/>
+          <circle cx="120" cy="64" r="3" fill="#4b5563"/>
+        </svg>
+        <span class="nav__logo-text">
+          <span><span>Clear</span><span class="logo-word-haul">Haul</span></span>
+          <span class="logo-divider" aria-hidden="true"></span>
+          <span class="logo-tagline">Junk Removal</span>
+        </span>
+      </a>
+
+      <ul class="nav__links" role="list">
+        <li><a href="index.html#services" class="nav__link">Services</a></li>
+        <li><a href="index.html#pricing" class="nav__link">Pricing</a></li>
+        <li><a href="about.html" class="nav__link nav__link--active">About</a></li>
+        <li><a href="index.html#reviews" class="nav__link">Reviews</a></li>
+      </ul>
+
+      <a href="index.html#booking" class="nav__cta">Get a Free Quote</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <header class="about-hero">
+    <span class="about-hero__tag">Who's Behind ClearHaul</span>
+    <h1 class="about-hero__title">Not a Franchise.<br><span>Just Kevin.</span></h1>
+    <p class="about-hero__sub">A 24-year-old veteran who started a junk removal business with a simple belief — your unwanted stuff shouldn't end up in a landfill if someone else can use it.</p>
+  </header>
+
+  <!-- ── Main content ── -->
+  <main class="about-content" id="main-content">
+
+    <!-- Photo (swap placeholder for real photo when ready) -->
+    <div class="about-photo-wrap">
+      <!--
+        PHOTO: Replace the div below with:
+        <img src="images/kevin.jpg" alt="Kevin Abdelsayed — ClearHaul owner"
+             class="about-photo" width="480" height="600" loading="eager" />
+        Recommended: clean candid or professional photo, 4:5 crop,
+        outdoors or with the truck in background.
+      -->
+      <div class="about-photo-placeholder" aria-hidden="true">
+        <span>KA</span>
+      </div>
+      <div class="about-photo-badge" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+        6 Years Military Service
+      </div>
+    </div>
+
+    <!-- Story -->
+    <p class="about-body">I'm Kevin Abdelsayed — I built this business around a simple idea: what you don't need anymore might be exactly what someone else does.</p>
+
+    <p class="about-body">Six years in the military taught me to show up and do the job right. That's all this is.</p>
+
+    <p class="about-body">But the part that matters most to me is what happens <em>after</em> I load the truck. A lot of what people call junk isn't junk at all — it's furniture that still works, appliances that run, clothes that could make a real difference to a family starting over. Before anything goes to a disposal facility, I look for who in my community could actually use it. Not a faceless drop-off. Directly to people in need, whenever I can.</p>
+
+    <blockquote class="about-quote">
+      <p>"The stuff you're clearing out might be exactly what someone else needs to start fresh."</p>
+    </blockquote>
+
+    <p class="about-body">I'm also studying theology at Portland Bible College — and honestly, that informs how I see this work. Service isn't just a transaction. When I take your old couch and it ends up in a home that needed it, that means something to me beyond the job.</p>
+
+    <hr class="about-divider" />
+
+    <!-- Three pillars -->
+    <div class="about-pillars">
+      <div class="about-pillar">
+        <div class="about-pillar__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="about-pillar__label">Military Background</p>
+        <p class="about-pillar__desc">6 years of service. On-time, clean, accountable — every single job.</p>
+      </div>
+      <div class="about-pillar">
+        <div class="about-pillar__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 22V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M12 13C12 13 8 10 5 7c4 0 7 2 7 6z" fill="currentColor" opacity="0.3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M12 13c0 0 4-3 7-6-4 0-7 2-7 6z" fill="currentColor" opacity="0.3" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="about-pillar__label">Charity First</p>
+        <p class="about-pillar__desc">Usable items go directly to people in need — not just a donation bin.</p>
+      </div>
+      <div class="about-pillar">
+        <div class="about-pillar__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="about-pillar__label">You Get Kevin</p>
+        <p class="about-pillar__desc">Not a subcontractor. Kevin shows up, does the work, and sweeps before he leaves.</p>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="about-cta-block">
+      <h2>Ready to clear it out?</h2>
+      <p>Same-day available. Pricing starts at $99. You approve before we lift anything.</p>
+      <a href="index.html#booking" class="btn btn--amber">Get a Free Quote →</a>
+    </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="page-footer">
+    <p>&copy; <span id="footer-year">2026</span> ClearHaul LLC. All rights reserved.</p>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="index.html#booking">Book a Pickup</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

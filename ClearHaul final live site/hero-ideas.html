@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hero Animation Ideas — ClearHaul</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #04100a;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      color: #fff;
+      padding: 40px 32px 100px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .sub {
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.22);
+      margin-bottom: 48px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1160px;
+      margin: 0 auto 20px;
+    }
+    .grid-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .demo {
+      position: relative;
+      height: 220px;
+      background: #071a0f;
+      overflow: hidden;
+    }
+    .card__meta {
+      padding: 14px 18px 4px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      background: #0d1f12;
+    }
+    .card__meta .orig { color: #e8923b; }
+    .card__title {
+      padding: 8px 18px 4px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #fff;
+      background: #0d1f12;
+    }
+    .card__desc {
+      padding: 4px 18px 18px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.38);
+      line-height: 1.6;
+      background: #0d1f12;
+    }
+
+    /* shared hero-mock elements */
+    .hero-headline {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -52%);
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .hero-headline .line1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .hero-headline .line1 span { color: #e8923b; }
+    .hero-headline .line2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .hero-sub {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.38);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    /* ============================================
+       DEMO 1 — MOUSE PARALLAX DOT GRID
+       ============================================ */
+    .demo-1 .dot-grid {
+      transition: transform 0.12s ease-out;
+      will-change: transform;
+    }
+    .demo-1 .label-overlay {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.58rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    /* ============================================
+       DEMO 2 — DRIFTING AMBER ORB
+       ============================================ */
+    .demo-2 .orb {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,146,59,0.22) 0%, rgba(232,146,59,0.06) 45%, transparent 70%);
+      animation: orb-drift 9s ease-in-out infinite alternate;
+      pointer-events: none;
+      will-change: transform;
+    }
+    @keyframes orb-drift {
+      0%   { transform: translate(-30px, -30px); }
+      33%  { transform: translate(80px,  20px);  }
+      66%  { transform: translate(30px, -50px);  }
+      100% { transform: translate(-60px, 30px);  }
+    }
+
+    /* ============================================
+       DEMO 3 — MORPHING WORD
+       ============================================ */
+    .demo-3 .hero-sub-morph {
+      position: absolute;
+      bottom: 28px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 0.62rem;
+      color: rgba(255,255,255,0.38);
+      pointer-events: none;
+    }
+    .morph-wrap {
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      height: 1.3em;
+      vertical-align: bottom;
+      min-width: 80px;
+    }
+    .morph-word {
+      display: block;
+      position: absolute;
+      left: 0; right: 0;
+      text-align: center;
+      color: #e8923b;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(100%);
+      animation: word-cycle 9s linear infinite;
+    }
+    .morph-word:nth-child(1) { animation-delay: 0s; }
+    .morph-word:nth-child(2) { animation-delay: 3s; }
+    .morph-word:nth-child(3) { animation-delay: 6s; }
+    @keyframes word-cycle {
+      0%        { opacity: 0; transform: translateY(100%); }
+      5%, 28%   { opacity: 1; transform: translateY(0); }
+      33%, 100% { opacity: 0; transform: translateY(-110%); }
+    }
+
+    /* ============================================
+       DEMO 4 — NIGHT SKY TWINKLE
+       ============================================ */
+    .demo-4 .stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes twinkle {
+      0%   { opacity: var(--min-op, 0.05); transform: scale(0.8); }
+      100% { opacity: var(--max-op, 0.5);  transform: scale(1.2); }
+    }
+
+    /* ============================================
+       DEMO 5 — LIVE WEIGHT COUNTER
+       ============================================ */
+    .demo-5 .counter-badge {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 40px;
+      padding: 8px 20px;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.5);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-5 .counter-badge .num {
+      color: #e8923b;
+      font-weight: 800;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      min-width: 52px;
+      display: inline-block;
+    }
+    .demo-5 .counter-badge .arrow {
+      color: #4ade80;
+      font-size: 0.7rem;
+    }
+    .demo-5 .counter-badge .unit {
+      color: rgba(255,255,255,0.3);
+      font-size: 0.62rem;
+    }
+    /* subtle pulse on update */
+    .num-flash {
+      animation: num-pulse 0.25s ease;
+    }
+    @keyframes num-pulse {
+      0%,100% { color: #e8923b; }
+      50%      { color: #fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hero Section — Animation Ideas</h1>
+  <p class="sub">Move your mouse over Idea 1 to see it in action</p>
+
+  <div class="grid">
+
+    <!-- IDEA 1: Parallax dot grid -->
+    <div class="card">
+      <div class="card__meta">Idea 01</div>
+      <div class="demo demo-1" id="parallax-demo">
+        <div class="dot-grid" id="parallax-dots"></div>
+        <div class="hero-headline">
+          <div class="line1">We <span>Haul.</span></div>
+          <div class="line2">You Relax.</div>
+        </div>
+        <div class="label-overlay">← move your mouse →</div>
+      </div>
+      <div class="card__title">Mouse Parallax Dot Grid</div>
+      <div class="card__desc">The background dot pattern shifts subtly in the direction of your cursor — like the hero has depth. Barely noticeable but makes the section feel alive and premium.</div>
+    </div>
+
+    <!-- IDEA 2: Drifting amber orb -->
+    <div class="card">
+      <div class="card__meta">Idea 02</div>
+      <div class="demo demo-2">
+        <div class="dot-grid"></div>
+        <div class="orb"></div>
+        <div class="hero-headline">
+          <div class="line1">We <span>Haul.</span></div>
+          <div class="line2">You Relax.</div>
+        </div>
+      </div>
+      <div class="card__title">Drifting Amber Glow Orb</div>
+      <div class="card__desc">A soft brand-amber radial glow drifts lazily across the background on an autonomous path. Adds warmth and dimension without any hard edges or distracting movement.</div>
+    </div>
+
+    <!-- IDEA 3: Morphing word -->
+    <div class="card">
+      <div class="card__meta">Idea 03 — <span class="orig">⚡ Original</span></div>
+      <div class="demo demo-3">
+        <div class="dot-grid"></div>
+        <div class="hero-headline">
+          <div class="line1">We <span>Haul.</span></div>
+          <div class="line2">You Relax.</div>
+        </div>
+        <div class="hero-sub-morph">
+          We remove&nbsp;
+          <span class="morph-wrap">
+            <span class="morph-word">sofas.</span>
+            <span class="morph-word">old TVs.</span>
+            <span class="morph-word">your overwhelm.</span>
+          </span>
+          &nbsp;Upfront pricing.
+        </div>
+      </div>
+      <div class="card__title">Morphing Headline Word</div>
+      <div class="card__desc">One word in the subheading quietly cycles through specific junk items every 3 seconds. Makes the copy feel personal and specific — rarely seen in this industry.</div>
+    </div>
+
+  </div>
+
+  <div class="grid-bottom">
+
+    <!-- IDEA 4: Night sky -->
+    <div class="card">
+      <div class="card__meta">Idea 04 — <span class="orig">⚡ Original</span></div>
+      <div class="demo demo-4" id="night-sky-demo">
+        <div class="dot-grid"></div>
+        <div class="stars" id="stars-container"></div>
+        <div class="hero-headline">
+          <div class="line1">We <span>Haul.</span></div>
+          <div class="line2">You Relax.</div>
+        </div>
+      </div>
+      <div class="card__title">Pacific NW Night Sky</div>
+      <div class="card__desc">Ultra-fine twinkling stars layered over the dark green background — evoking a clear Pacific Northwest night. Calm, beautiful, deeply regional. "The night after the clutter is gone."</div>
+    </div>
+
+    <!-- IDEA 5: Live weight counter -->
+    <div class="card">
+      <div class="card__meta">Idea 05 — <span class="orig">⚡ Original</span></div>
+      <div class="demo demo-5">
+        <div class="dot-grid"></div>
+        <div class="hero-headline">
+          <div class="line1">We <span>Haul.</span></div>
+          <div class="line2">You Relax.</div>
+        </div>
+        <div class="counter-badge">
+          <span class="num" id="weight-counter">14,847</span>
+          <span class="unit">lbs cleared this month</span>
+          <span class="arrow">↑</span>
+        </div>
+      </div>
+      <div class="card__title">Live "Weight Cleared" Counter</div>
+      <div class="card__desc">A subtle badge shows a continuously ticking up number — lbs of junk cleared this month. Makes ClearHaul feel active and trusted. No competitor does this.</div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ── IDEA 1: Mouse parallax ── */
+    var parallaxDemo = document.getElementById('parallax-demo');
+    var parallaxDots = document.getElementById('parallax-dots');
+    parallaxDemo.addEventListener('mousemove', function(e) {
+      var rect = parallaxDemo.getBoundingClientRect();
+      var cx = rect.left + rect.width  / 2;
+      var cy = rect.top  + rect.height / 2;
+      var dx = (e.clientX - cx) / rect.width;
+      var dy = (e.clientY - cy) / rect.height;
+      parallaxDots.style.transform = 'translate(' + (dx * 18) + 'px, ' + (dy * 14) + 'px)';
+    });
+    parallaxDemo.addEventListener('mouseleave', function() {
+      parallaxDots.style.transform = 'translate(0,0)';
+    });
+
+    /* ── IDEA 4: Night sky stars ── */
+    var starsContainer = document.getElementById('stars-container');
+    var starData = [
+      {x:8,  y:12, s:1.5, min:0.15, max:0.7,  dur:2.1, delay:0},
+      {x:18, y:28, s:1,   min:0.05, max:0.4,  dur:3.4, delay:0.5},
+      {x:32, y:8,  s:2,   min:0.2,  max:0.85, dur:2.8, delay:1.1},
+      {x:48, y:18, s:1,   min:0.05, max:0.35, dur:4.0, delay:0.3},
+      {x:55, y:32, s:1.5, min:0.1,  max:0.55, dur:2.3, delay:1.8},
+      {x:62, y:9,  s:1,   min:0.08, max:0.45, dur:3.7, delay:0.7},
+      {x:72, y:22, s:2,   min:0.15, max:0.75, dur:2.6, delay:0.2},
+      {x:80, y:14, s:1,   min:0.05, max:0.3,  dur:4.2, delay:1.4},
+      {x:88, y:30, s:1.5, min:0.12, max:0.6,  dur:3.1, delay:0.9},
+      {x:14, y:45, s:1,   min:0.06, max:0.38, dur:3.8, delay:1.6},
+      {x:26, y:52, s:2,   min:0.18, max:0.72, dur:2.4, delay:0.4},
+      {x:40, y:48, s:1,   min:0.05, max:0.28, dur:4.5, delay:1.2},
+      {x:58, y:55, s:1.5, min:0.10, max:0.50, dur:3.2, delay:0.6},
+      {x:70, y:42, s:1,   min:0.07, max:0.40, dur:3.9, delay:1.9},
+      {x:85, y:50, s:2,   min:0.20, max:0.80, dur:2.7, delay:0.1},
+      {x:5,  y:68, s:1,   min:0.05, max:0.32, dur:4.1, delay:1.3},
+      {x:22, y:72, s:1.5, min:0.12, max:0.55, dur:2.9, delay:0.8},
+      {x:38, y:65, s:1,   min:0.06, max:0.35, dur:3.6, delay:1.7},
+      {x:52, y:70, s:2,   min:0.16, max:0.68, dur:2.5, delay:0.3},
+      {x:65, y:60, s:1,   min:0.05, max:0.30, dur:4.3, delay:1.0},
+      {x:78, y:68, s:1.5, min:0.10, max:0.48, dur:3.3, delay:0.5},
+      {x:92, y:62, s:1,   min:0.07, max:0.42, dur:3.8, delay:1.5},
+      {x:10, y:82, s:2,   min:0.18, max:0.76, dur:2.2, delay:0.9},
+      {x:30, y:88, s:1,   min:0.05, max:0.28, dur:4.4, delay:0.2},
+      {x:45, y:80, s:1.5, min:0.11, max:0.52, dur:3.0, delay:1.6},
+      {x:60, y:85, s:1,   min:0.06, max:0.36, dur:3.7, delay:0.7},
+      {x:75, y:78, s:2,   min:0.19, max:0.78, dur:2.6, delay:1.1},
+      {x:90, y:82, s:1,   min:0.05, max:0.30, dur:4.0, delay:0.4},
+    ];
+    starData.forEach(function(s) {
+      var el = document.createElement('div');
+      el.className = 'star';
+      el.style.cssText = [
+        'left:' + s.x + '%',
+        'top:' + s.y + '%',
+        'width:' + s.s + 'px',
+        'height:' + s.s + 'px',
+        '--min-op:' + s.min,
+        '--max-op:' + s.max,
+        '--dur:' + s.dur + 's',
+        '--delay:' + s.delay + 's',
+      ].join(';');
+      starsContainer.appendChild(el);
+    });
+
+    /* ── IDEA 5: Live weight counter ── */
+    var counterEl = document.getElementById('weight-counter');
+    var weight = 14847;
+    function formatNum(n) {
+      return n.toLocaleString('en-US');
+    }
+    function tickWeight() {
+      var add = Math.floor(Math.random() * 12) + 3;
+      weight += add;
+      counterEl.textContent = formatNum(weight);
+      counterEl.classList.remove('num-flash');
+      void counterEl.offsetWidth; // reflow to restart animation
+      counterEl.classList.add('num-flash');
+      setTimeout(tickWeight, 800 + Math.random() * 1200);
+    }
+    setTimeout(tickWeight, 1200);
+  </script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Animation Ideas — ClearHaul</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #07100a;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #fff;
+      padding: 32px 24px 80px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 48px;
+    }
+    .ideas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #0d1f12;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .card__label {
+      padding: 16px 20px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .card__label span {
+      color: #e8923b;
+    }
+    .card__title {
+      padding: 12px 20px 4px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .card__desc {
+      padding: 6px 20px 20px;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.55;
+    }
+    .demo {
+      position: relative;
+      height: 260px;
+      background: #071a0f;
+      overflow: hidden;
+    }
+
+    /* =============================================
+       DEMO 1 — TAIL LIGHT GLOW
+       ============================================= */
+    .demo-1 .truck {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 60px;
+      background: #1b2030;
+    }
+    .demo-1 .tl-left,
+    .demo-1 .tl-right {
+      position: absolute;
+      top: 6px;
+      width: 14px;
+      height: 48px;
+      border-radius: 3px;
+      background: #d41818;
+      box-shadow: 0 0 14px 4px rgba(212,24,24,0.5);
+    }
+    .demo-1 .tl-left  { left: 0; }
+    .demo-1 .tl-right { right: 0; }
+    .demo-1 .truck-interior {
+      position: absolute;
+      top: 4px; left: 14px; right: 14px; bottom: 4px;
+      background: #080a0f;
+      border-radius: 2px;
+    }
+    .demo-1 .glow {
+      position: absolute;
+      top: 60px;
+      left: 0; right: 0;
+      height: 200px;
+      background: radial-gradient(ellipse 80% 100% at 50% 0%,
+        rgba(212,24,24,0.0) 0%,
+        rgba(212,24,24,0.0) 30%,
+        rgba(212,24,24,0.0) 100%);
+      animation: glow-pulse 3s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes glow-pulse {
+      0%   { background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(212,24,24,0.00) 0%, rgba(212,24,24,0.00) 100%); }
+      100% { background: radial-gradient(ellipse 80% 100% at 50% 0%, rgba(212,24,24,0.28) 0%, rgba(212,24,24,0.14) 55%, rgba(212,24,24,0.00) 100%); }
+    }
+    .demo-1 .tl-left,
+    .demo-1 .tl-right {
+      animation: taillight-pulse 3s ease-in-out infinite alternate;
+    }
+    @keyframes taillight-pulse {
+      0%   { box-shadow: 0 0 10px 3px rgba(212,24,24,0.4); }
+      100% { box-shadow: 0 0 28px 10px rgba(212,24,24,0.85), 0 0 60px 20px rgba(212,24,24,0.3); }
+    }
+    /* floor items for context */
+    .demo-1 .item {
+      position: absolute;
+      background: rgba(255,255,255,0.12);
+      border-radius: 4px;
+    }
+    .demo-1 .sofa  { width: 70px; height: 32px; bottom: 40px; left: 30px; border-radius: 8px; }
+    .demo-1 .boxes { width: 40px; height: 50px; bottom: 40px; left: 130px; }
+    .demo-1 .tv    { width: 60px; height: 40px; bottom: 40px; right: 50px; }
+
+    /* =============================================
+       DEMO 2 — FLOOR RIPPLE
+       ============================================= */
+    .demo-2 .scene-floor {
+      position: absolute;
+      bottom: 60px;
+      left: 0; right: 0;
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+    }
+    .demo-2 .item2 {
+      position: absolute;
+      background: rgba(232,146,59,0.22);
+      border-radius: 6px;
+    }
+    .demo-2 .sofa2  { width: 80px; height: 36px; bottom: 61px; left: 20px; border-radius: 10px; }
+    .demo-2 .boxes2 { width: 44px; height: 55px; bottom: 61px; left: 130px; border-radius: 4px; }
+    .demo-2 .lamp2  { width: 10px; height: 80px; bottom: 61px; left: 215px; border-radius: 5px; background: rgba(255,255,255,0.12); }
+    .demo-2 .tv2    { width: 70px; height: 46px; bottom: 61px; right: 40px; border-radius: 6px; }
+
+    .ripple-origin {
+      position: absolute;
+      bottom: 61px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.55);
+      width: 0; height: 0;
+      transform: translate(-50%, 50%);
+      animation: ripple-out 1.6s ease-out infinite;
+      pointer-events: none;
+    }
+    .ripple-origin.r1 { left: 60px;  animation-delay: 0s;    }
+    .ripple-origin.r2 { left: 60px;  animation-delay: 0.35s; border-color: rgba(255,255,255,0.30); }
+    .ripple-origin.r3 { left: 152px; animation-delay: 2.2s;  }
+    .ripple-origin.r4 { left: 152px; animation-delay: 2.55s; border-color: rgba(255,255,255,0.30); }
+    .ripple-origin.r5 { right: 75px; left: auto; transform: translate(50%, 50%); animation-delay: 4.0s;  }
+    .ripple-origin.r6 { right: 75px; left: auto; transform: translate(50%, 50%); animation-delay: 4.35s; border-color: rgba(255,255,255,0.30); }
+
+    @keyframes ripple-out {
+      0%   { width: 0;     height: 0;    opacity: 0.8; }
+      100% { width: 140px; height: 140px; opacity: 0; }
+    }
+
+    /* items flash-gone when ripple starts */
+    .demo-2 .sofa2  { animation: item-gone 6s ease infinite; animation-delay: 0.3s; }
+    .demo-2 .boxes2 { animation: item-gone 6s ease infinite; animation-delay: 2.5s; }
+    .demo-2 .tv2    { animation: item-gone 6s ease infinite; animation-delay: 4.3s; }
+    @keyframes item-gone {
+      0%,8%     { opacity: 1; transform: translateY(0) scale(1); }
+      12%,100%  { opacity: 0; transform: translateY(-40px) scale(0.3); }
+    }
+
+    /* =============================================
+       DEMO 3 — RECEIPT TICKER
+       ============================================= */
+    .demo-3 .scene-bg {
+      position: absolute;
+      inset: 0;
+    }
+    /* Faint items for context */
+    .demo-3 .ctx-item {
+      position: absolute;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+    }
+    .demo-3 .ctx-sofa  { width: 70px; height: 30px; bottom: 50px; left: 20px; border-radius: 8px; }
+    .demo-3 .ctx-boxes { width: 40px; height: 48px; bottom: 50px; left: 110px; }
+
+    .receipt {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      width: 148px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 6px;
+      overflow: hidden;
+      font-family: 'Courier New', monospace;
+    }
+    .receipt__header {
+      background: rgba(255,255,255,0.06);
+      padding: 8px 10px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      border-bottom: 1px dashed rgba(255,255,255,0.1);
+    }
+    .receipt__body {
+      padding: 6px 0;
+    }
+    .receipt__row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      font-size: 0.62rem;
+      color: rgba(255,255,255,0.0);
+      animation: row-appear 8s ease infinite;
+    }
+    .receipt__row .check {
+      color: #4ade80;
+      font-weight: 900;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+    }
+    .receipt__row .dots {
+      flex: 1;
+      border-bottom: 1px dotted rgba(255,255,255,0.15);
+      margin-bottom: 2px;
+    }
+    .receipt__row .price {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.58rem;
+    }
+    .receipt__row:nth-child(1) { animation-delay: 0.5s; }
+    .receipt__row:nth-child(2) { animation-delay: 2.0s; }
+    .receipt__row:nth-child(3) { animation-delay: 3.5s; }
+    .receipt__row:nth-child(4) { animation-delay: 5.0s; }
+    .receipt__row:nth-child(5) { animation-delay: 6.5s; }
+
+    @keyframes row-appear {
+      0%,6%    { opacity: 0; transform: translateY(4px); color: rgba(255,255,255,0.0); }
+      12%,100% { opacity: 1; transform: translateY(0);   color: rgba(255,255,255,0.70); }
+    }
+
+    .receipt__total {
+      border-top: 1px dashed rgba(255,255,255,0.1);
+      padding: 7px 10px;
+      font-size: 0.62rem;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(255,255,255,0.0);
+      animation: row-appear 8s ease infinite;
+      animation-delay: 7.2s;
+    }
+    .receipt__total .label { color: rgba(255,255,255,0.5); }
+    .receipt__total .amount { color: #e8923b; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <h1>Animation Ideas</h1>
+
+  <div class="ideas">
+
+    <!-- IDEA 1 -->
+    <div class="card">
+      <div class="card__label">Idea <span>02</span></div>
+      <div class="demo demo-1">
+        <div class="truck">
+          <div class="tl-left"></div>
+          <div class="tl-right"></div>
+          <div class="truck-interior"></div>
+        </div>
+        <div class="glow"></div>
+        <div class="item sofa"></div>
+        <div class="item boxes"></div>
+        <div class="item tv"></div>
+      </div>
+      <div class="card__title">Tail Light Glow Spread</div>
+      <div class="card__desc">The truck's brake lights bleed a red ambient glow downward as items are loaded. Starts invisible, ends with a warm red wash across the whole scene. Cinematic, tied directly to the truck.</div>
+    </div>
+
+    <!-- IDEA 2 -->
+    <div class="card">
+      <div class="card__label">Idea <span>04</span> ⚡ Original</div>
+      <div class="demo demo-2">
+        <div class="scene-floor"></div>
+        <div class="item2 sofa2"></div>
+        <div class="item2 boxes2"></div>
+        <div class="item2 lamp2"></div>
+        <div class="item2 tv2"></div>
+        <div class="ripple-origin r1"></div>
+        <div class="ripple-origin r2"></div>
+        <div class="ripple-origin r3"></div>
+        <div class="ripple-origin r4"></div>
+        <div class="ripple-origin r5"></div>
+        <div class="ripple-origin r6"></div>
+      </div>
+      <div class="card__title">Floor Ripple on Removal</div>
+      <div class="card__desc">Each time an item disappears into the truck, concentric rings ripple outward from where it stood — like the floor "breathing" after something heavy is lifted. Gives each removal a satisfying physical weight.</div>
+    </div>
+
+    <!-- IDEA 3 -->
+    <div class="card">
+      <div class="card__label">Idea <span>05</span> ⚡ Original</div>
+      <div class="demo demo-3">
+        <div class="scene-bg">
+          <div class="ctx-item ctx-sofa"></div>
+          <div class="ctx-item ctx-boxes"></div>
+        </div>
+        <div class="receipt">
+          <div class="receipt__header">Job #CH-4821</div>
+          <div class="receipt__body">
+            <div class="receipt__row">
+              <span class="check">✓</span>
+              <span>Sofa</span>
+              <span class="dots"></span>
+              <span class="price">gone</span>
+            </div>
+            <div class="receipt__row">
+              <span class="check">✓</span>
+              <span>Old TV</span>
+              <span class="dots"></span>
+              <span class="price">gone</span>
+            </div>
+            <div class="receipt__row">
+              <span class="check">✓</span>
+              <span>Boxes ×3</span>
+              <span class="dots"></span>
+              <span class="price">gone</span>
+            </div>
+            <div class="receipt__row">
+              <span class="check">✓</span>
+              <span>Lamp</span>
+              <span class="dots"></span>
+              <span class="price">gone</span>
+            </div>
+            <div class="receipt__row">
+              <span class="check">✓</span>
+              <span>Armchair</span>
+              <span class="dots"></span>
+              <span class="price">gone</span>
+            </div>
+          </div>
+          <div class="receipt__total">
+            <span class="label">Space cleared</span>
+            <span class="amount">✓ Done</span>
+          </div>
+        </div>
+      </div>
+      <div class="card__title">Live Job Receipt</div>
+      <div class="card__desc">A receipt-style ticker appears on the side. Each item gets checked off as it flies into the truck. Reinforces the "upfront pricing, no surprises" brand promise — the job unfolds like a real ticket being stamped.</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

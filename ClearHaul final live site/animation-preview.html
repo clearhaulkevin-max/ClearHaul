@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ClearHaul — Logo Animation Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --clr-green-950: #071a0f;
+      --clr-green-900: #0d2b1a;
+      --clr-green-800: #1c4a2e;
+      --clr-green-700: #27623d;
+      --clr-green-200: #a3cdb4;
+      --clr-amber:     #e8923b;
+      --clr-gray-700:  #374151;
+      --clr-gray-600:  #4b5563;
+      --clr-off-white: #fafaf8;
+      --font-display:  'Plus Jakarta Sans', sans-serif;
+      --font-body:     'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--clr-green-950);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+
+    .hero-mock {
+      width: 100%;
+      background: linear-gradient(160deg, var(--clr-green-950) 0%, #040f08 60%, #071410 100%);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 0 56px;
+    }
+    .nav-mock, .nav-scrolled {
+      width: 100%; max-width: 1200px; padding: 0 40px;
+    }
+    .nav-scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .nav__inner {
+      display: flex; align-items: center; gap: 24px; height: 68px;
+    }
+
+    /* Hover zone */
+    .nav__brand {
+      display: flex; align-items: center;
+      cursor: pointer; border-radius: 8px;
+      transition: background 0.18s; flex-shrink: 0;
+    }
+    .nav__brand:hover { background: rgba(255,255,255,0.06); }
+    .nav-scrolled .nav__brand:hover { background: rgba(0,0,0,0.04); }
+
+    .nav__logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .nav__logo-text {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: 1.25rem; letter-spacing: -0.03em; color: #fff;
+    }
+    .tagline-divider {
+      width: 1px; height: 18px; background: rgba(255,255,255,0.20);
+      margin: 0 14px; flex-shrink: 0;
+    }
+
+    /* Clips the truck horizontally; overflow:visible on SVG lets it clip cleanly */
+    .stage-clip {
+      overflow: hidden; width: 300px; height: 68px;
+      display: flex; align-items: center;
+    }
+
+    .nav__links {
+      display: flex; align-items: center; gap: 4px;
+      margin-left: auto; list-style: none;
+    }
+    .nav__link {
+      font-family: var(--font-display); font-weight: 600; font-size: 0.85rem;
+      color: rgba(255,255,255,0.80); padding: 6px 12px;
+      border-radius: 6px; text-decoration: none;
+    }
+    .nav__actions { display: flex; align-items: center; gap: 16px; margin-left: 16px; }
+    .nav__phone {
+      font-family: var(--font-display); font-weight: 700; font-size: 0.85rem;
+      color: rgba(255,255,255,0.90); display: flex; align-items: center;
+      gap: 6px; text-decoration: none;
+    }
+    .btn--amber {
+      font-family: var(--font-display); font-weight: 700; font-size: 0.875rem;
+      background: var(--clr-amber); color: #fff; border: none;
+      padding: 10px 20px; border-radius: 8px; cursor: pointer;
+      letter-spacing: 0.01em; text-decoration: none; display: inline-block;
+    }
+
+    .hero-headline { margin-top: 80px; text-align: center; }
+    .hero-headline h1 {
+      font-family: var(--font-display); font-size: clamp(3rem,7vw,5rem);
+      font-weight: 800; color: #fff; letter-spacing: -0.04em; line-height: 1.1;
+    }
+    .hero-headline h1 span { color: var(--clr-amber); }
+    .hero-headline p { margin-top: 16px; font-size: 1rem; color: rgba(255,255,255,0.55); }
+
+    .scrolled-section {
+      width: 100%; background: var(--clr-off-white);
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 0 48px; border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .section-label {
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--clr-gray-600); font-weight: 600; padding: 18px 0 0; text-align: center;
+    }
+    .hover-hint {
+      font-size: 11px; color: rgba(255,255,255,0.30); text-align: center;
+      padding: 10px 0 0; font-family: var(--font-body); letter-spacing: 0.04em;
+    }
+
+    .controls-bar {
+      width: 100%; background: var(--clr-green-900);
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; padding: 20px 40px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .btn-replay {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--clr-green-700); color: #fff; border: none;
+      padding: 11px 22px; border-radius: 8px; font-size: 14px;
+      font-weight: 600; font-family: var(--font-display);
+      cursor: pointer; transition: background 0.15s;
+    }
+    .btn-replay:hover { background: var(--clr-green-800); }
+    .badge {
+      font-size: 11px; color: var(--clr-green-200);
+      background: rgba(255,255,255,0.08); padding: 5px 12px;
+      border-radius: 20px; font-weight: 600;
+    }
+    .approve-btn {
+      background: var(--clr-amber); color: #fff; border: none;
+      padding: 12px 28px; border-radius: 8px; font-size: 14px;
+      font-weight: 700; cursor: pointer; font-family: var(--font-display);
+      letter-spacing: 0.01em; box-shadow: 0 4px 14px rgba(232,146,59,0.4);
+      transition: background 0.15s;
+    }
+    .approve-btn:hover { background: #c97828; }
+  </style>
+</head>
+<body>
+
+<!-- ════ DARK HERO NAV ════ -->
+<div class="hero-mock">
+  <div class="nav-mock">
+    <div class="nav__inner">
+
+      <div class="nav__brand" id="brand-dark">
+        <a href="#" class="nav__logo" tabindex="-1">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <rect width="34" height="34" rx="9" fill="#1c4a2e"/>
+            <rect x="4"  y="14" width="2"   height="8" rx="1"   fill="#e8923b"/>
+            <rect x="17" y="14" width="2"   height="8" rx="1"   fill="#e8923b"/>
+            <rect x="6.5" y="8"  width="3.5" height="13" rx="1"   fill="rgba(255,255,255,0.70)"/>
+            <rect x="11.5" y="10" width="2.5" height="11" rx="1"   fill="rgba(255,255,255,0.50)"/>
+            <rect x="14"  y="12" width="2"   height="9"  rx="0.7" fill="rgba(255,255,255,0.36)"/>
+            <rect x="4" y="21" width="26" height="4" rx="2" fill="#e8923b"/>
+            <path d="M19 21 L19 14 L25 14 L30 21 Z" fill="#e8923b"/>
+            <path d="M20.5 20.5 L20.5 15 L24 15 L28.5 20.5 Z" fill="rgba(7,26,15,0.52)"/>
+            <circle cx="10" cy="27.5" r="3"   fill="#071a0f" stroke="#e8923b" stroke-width="1.4"/>
+            <circle cx="10" cy="27.5" r="1.2" fill="#e8923b"/>
+            <circle cx="25" cy="27.5" r="3"   fill="#071a0f" stroke="#e8923b" stroke-width="1.4"/>
+            <circle cx="25" cy="27.5" r="1.2" fill="#e8923b"/>
+          </svg>
+          <span class="nav__logo-text"><span>Clear</span><span style="color:#e8923b">Haul</span></span>
+        </a>
+        <div class="tagline-divider"></div>
+
+        <div class="stage-clip">
+          <!--
+            Stage: 300 × 68 px. Ground = y:57 in SVG coords.
+            Truck group origin = left/front edge of truck at ground level.
+            Truck faces LEFT (cab on left = front, bed on right = rear).
+            Truck drives in from the right, stops so the open bed
+            sits over the "Junk Removal" text, then continues left.
+
+            Truck proportions (local coords from origin):
+              Wheels:   r=11, front cx=20 cy=−11, rear cx=152 cy=−11
+              Lower chassis: x=0..176, y=−22..0
+              Cab roof peak: y=−54  (= SVG absolute y=3, within stage)
+              Bed walls: y=−38..−22 (16px tall, open top)
+              Bed span: x=62..174
+          -->
+          <svg id="scene-dark" viewBox="0 0 300 68" width="300" height="68"
+               xmlns="http://www.w3.org/2000/svg"
+               style="overflow:visible; display:block; flex-shrink:0;">
+
+            <!-- "Junk Removal" label -->
+            <text id="jr-dark" x="2" y="39"
+                  font-family="'Plus Jakarta Sans',sans-serif"
+                  font-size="15" font-weight="600"
+                  fill="rgba(255,255,255,0.82)"
+                  letter-spacing="-0.02em">Junk Removal</text>
+
+            <!--
+              PICKUP TRUCK — dark nav (white/ghost fills)
+              Group origin at (START_X=380, 57). GSAP controls x.
+              Local y=0 = ground level.
+            -->
+            <g id="truck-dark" transform="translate(380,57)">
+
+              <!-- Ground shadow -->
+              <ellipse cx="88" cy="5" rx="102" ry="5" fill="rgba(0,0,0,0.18)"/>
+
+              <!-- ── OPEN BED (rear, right side of left-facing truck) ── -->
+              <!-- Bed floor -->
+              <rect x="64" y="-22" width="110" height="9" rx="3"
+                    fill="rgba(255,255,255,0.40)"/>
+              <!-- Bed front wall (cab-side divider) -->
+              <rect x="60" y="-38" width="6" height="18" rx="3"
+                    fill="rgba(255,255,255,0.60)"/>
+              <!-- Bed tailgate -->
+              <rect x="172" y="-38" width="6" height="18" rx="3"
+                    fill="rgba(255,255,255,0.35)"/>
+
+              <!-- ── REAR WHEEL ── -->
+              <circle cx="152" cy="-11" r="11"
+                      fill="rgba(255,255,255,0.10)"
+                      stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+              <circle cx="152" cy="-11" r="4"
+                      fill="rgba(255,255,255,0.65)"/>
+              <!-- Rear spokes (rotate around local 0,0 of this group) -->
+              <g id="rwh-d" transform="translate(152,-11)">
+                <line x1="0" y1="-7" x2="0" y2="7"
+                      stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="-7" y1="0" x2="7" y2="0"
+                      stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- ── CAB (front, left side of left-facing truck) ── -->
+              <!-- Lower cab body -->
+              <rect x="0" y="-22" width="64" height="22" rx="5"
+                    fill="rgba(255,255,255,0.88)"/>
+              <!-- Cab roof — gently curved profile -->
+              <path d="M 4,-22 L 4,-52 C 4,-58 10,-62 19,-62 L 60,-62 L 60,-22 Z"
+                    fill="rgba(255,255,255,0.88)"/>
+              <!-- Windshield (leftmost face of cab = where driver looks out when going left) -->
+              <path d="M 7,-25 L 7,-50 C 7,-55 12,-58 20,-58 L 56,-58 L 56,-25 Z"
+                    fill="rgba(0,0,0,0.10)"/>
+              <!-- Headlight (amber, front of cab) -->
+              <rect x="0" y="-32" width="5" height="9" rx="2.5" fill="#e8923b"/>
+
+              <!-- ── FRONT WHEEL ── -->
+              <circle cx="20" cy="-11" r="11"
+                      fill="rgba(255,255,255,0.10)"
+                      stroke="rgba(255,255,255,0.65)" stroke-width="3"/>
+              <circle cx="20" cy="-11" r="4"
+                      fill="rgba(255,255,255,0.65)"/>
+              <!-- Front spokes -->
+              <g id="fwh-d" transform="translate(20,-11)">
+                <line x1="0" y1="-7" x2="0" y2="7"
+                      stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+                <line x1="-7" y1="0" x2="7" y2="0"
+                      stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+            </g><!-- /truck-dark -->
+          </svg>
+        </div>
+      </div>
+
+      <nav style="margin-left:auto">
+        <ul class="nav__links" role="list">
+          <li><a href="#" class="nav__link">Services</a></li>
+          <li><a href="#" class="nav__link">How It Works</a></li>
+          <li><a href="#" class="nav__link">Pricing</a></li>
+          <li><a href="#" class="nav__link">Reviews</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <a href="#" class="nav__phone">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.32.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.18 21 3 13.82 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.26.2 2.47.57 3.6.1.34.02.72-.24.97L6.6 10.8Z" fill="currentColor"/></svg>
+          (360) 555-0192
+        </a>
+        <a href="#" class="btn--amber">Get a Free Quote</a>
+      </div>
+    </div>
+  </div>
+  <p class="hover-hint">↑ Hover the logo to trigger</p>
+
+  <div class="hero-headline">
+    <h1>You Call.<br><span>We Haul.</span><br>You Relax.</h1>
+    <p>Same-day pickups · Upfront pricing · Locally owned</p>
+  </div>
+</div>
+
+<!-- ════ SCROLLED STATE ════ -->
+<div class="scrolled-section">
+  <p class="section-label">↑ Hero state &nbsp;·&nbsp; Scrolled state ↓</p>
+  <div class="nav-scrolled">
+    <div class="nav__inner">
+
+      <div class="nav__brand" id="brand-light">
+        <a href="#" class="nav__logo" tabindex="-1">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <rect width="34" height="34" rx="9" fill="#1c4a2e"/>
+            <rect x="4"  y="14" width="2"   height="8" rx="1"   fill="#e8923b"/>
+            <rect x="17" y="14" width="2"   height="8" rx="1"   fill="#e8923b"/>
+            <rect x="6.5" y="8"  width="3.5" height="13" rx="1"   fill="rgba(255,255,255,0.70)"/>
+            <rect x="11.5" y="10" width="2.5" height="11" rx="1"   fill="rgba(255,255,255,0.50)"/>
+            <rect x="14"  y="12" width="2"   height="9"  rx="0.7" fill="rgba(255,255,255,0.36)"/>
+            <rect x="4" y="21" width="26" height="4" rx="2" fill="#e8923b"/>
+            <path d="M19 21 L19 14 L25 14 L30 21 Z" fill="#e8923b"/>
+            <path d="M20.5 20.5 L20.5 15 L24 15 L28.5 20.5 Z" fill="rgba(7,26,15,0.52)"/>
+            <circle cx="10" cy="27.5" r="3"   fill="#071a0f" stroke="#e8923b" stroke-width="1.4"/>
+            <circle cx="10" cy="27.5" r="1.2" fill="#e8923b"/>
+            <circle cx="25" cy="27.5" r="3"   fill="#071a0f" stroke="#e8923b" stroke-width="1.4"/>
+            <circle cx="25" cy="27.5" r="1.2" fill="#e8923b"/>
+          </svg>
+          <span class="nav__logo-text" style="color:#1c4a2e"><span>Clear</span><span style="color:#e8923b">Haul</span></span>
+        </a>
+        <div class="tagline-divider" style="background:rgba(0,0,0,0.12)"></div>
+
+        <div class="stage-clip">
+          <svg id="scene-light" viewBox="0 0 300 68" width="300" height="68"
+               xmlns="http://www.w3.org/2000/svg"
+               style="overflow:visible; display:block; flex-shrink:0;">
+
+            <text id="jr-light" x="2" y="39"
+                  font-family="'Plus Jakarta Sans',sans-serif"
+                  font-size="15" font-weight="600"
+                  fill="#374151"
+                  letter-spacing="-0.02em">Junk Removal</text>
+
+            <!-- PICKUP TRUCK — light nav (dark green fills) -->
+            <g id="truck-light" transform="translate(380,57)">
+
+              <ellipse cx="88" cy="5" rx="102" ry="5" fill="rgba(0,0,0,0.07)"/>
+
+              <!-- Bed -->
+              <rect x="64" y="-22" width="110" height="9" rx="3" fill="#1b3d28"/>
+              <rect x="60" y="-38" width="6"   height="18" rx="3" fill="#27623d"/>
+              <rect x="172" y="-38" width="6"  height="18" rx="3" fill="#1b3d28"/>
+
+              <!-- Rear wheel -->
+              <circle cx="152" cy="-11" r="11"
+                      fill="#eef7f1" stroke="#1b3d28" stroke-width="3"/>
+              <circle cx="152" cy="-11" r="4" fill="#e8923b"/>
+              <g id="rwh-l" transform="translate(152,-11)">
+                <line x1="0" y1="-7" x2="0" y2="7"
+                      stroke="#1b3d28" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+                <line x1="-7" y1="0" x2="7" y2="0"
+                      stroke="#1b3d28" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+              </g>
+
+              <!-- Cab lower -->
+              <rect x="0" y="-22" width="64" height="22" rx="5" fill="#27623d"/>
+              <!-- Cab roof -->
+              <path d="M 4,-22 L 4,-52 C 4,-58 10,-62 19,-62 L 60,-62 L 60,-22 Z"
+                    fill="#27623d"/>
+              <!-- Windshield -->
+              <path d="M 7,-25 L 7,-50 C 7,-55 12,-58 20,-58 L 56,-58 L 56,-25 Z"
+                    fill="rgba(255,255,255,0.14)"/>
+              <!-- Headlight -->
+              <rect x="0" y="-32" width="5" height="9" rx="2.5" fill="#e8923b"/>
+
+              <!-- Front wheel -->
+              <circle cx="20" cy="-11" r="11"
+                      fill="#eef7f1" stroke="#1b3d28" stroke-width="3"/>
+              <circle cx="20" cy="-11" r="4" fill="#e8923b"/>
+              <g id="fwh-l" transform="translate(20,-11)">
+                <line x1="0" y1="-7" x2="0" y2="7"
+                      stroke="#1b3d28" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+                <line x1="-7" y1="0" x2="7" y2="0"
+                      stroke="#1b3d28" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+              </g>
+
+            </g><!-- /truck-light -->
+          </svg>
+        </div>
+      </div>
+
+      <nav style="margin-left:auto">
+        <ul class="nav__links" role="list">
+          <li><a href="#" class="nav__link" style="color:#374151">Services</a></li>
+          <li><a href="#" class="nav__link" style="color:#374151">How It Works</a></li>
+          <li><a href="#" class="nav__link" style="color:#374151">Pricing</a></li>
+          <li><a href="#" class="nav__link" style="color:#374151">Reviews</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <a href="#" class="nav__phone" style="color:#1c4a2e">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.32.57 3.58.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.18 21 3 13.82 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.26.2 2.47.57 3.6.1.34.02.72-.24.97L6.6 10.8Z" fill="currentColor"/></svg>
+          (360) 555-0192
+        </a>
+        <a href="#" class="btn--amber">Get a Free Quote</a>
+      </div>
+    </div>
+  </div>
+  <p class="hover-hint" style="color:rgba(0,0,0,0.22)">↑ Hover the logo to trigger</p>
+</div>
+
+<!-- ════ CONTROLS ════ -->
+<div class="controls-bar">
+  <button class="btn-replay" onclick="triggerBoth()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+      <path d="M1 4v6h6M23 20v-6h-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Preview Both
+  </button>
+  <span class="badge">Hover the logo to trigger</span>
+  <button class="approve-btn" onclick="alert('Tell Claude: \"Add it to the site\"')">✓ &nbsp;Add to site</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /*
+   * Motion spec:
+   *
+   * DRIVE IN  — truck comes from off-screen right, power2.out (decelerates to a clean stop).
+   *             Wheel circumference ≈ 69px (r=11). Wheel rotation is clockwise
+   *             (when viewed from left) as truck drives left.
+   *
+   * LOAD      — truck stops, "Junk Removal" text sinks into the open bed:
+   *             subtle downward drift + scale-Y compress + fade.
+   *             power2.in = weight of items dropping in.
+   *
+   * DRIVE OUT — truck continues left carrying the load, power2.in (accelerates away).
+   *             Wheels spin same direction.
+   *
+   * TEXT BACK — after truck exits, text resets and fades back in.
+   */
+
+  var TRUCK_W    = 178;   /* truck total local width (0..178) */
+  var BED_START  = 62;    /* bed left edge in local x         */
+  var BED_END    = 176;   /* bed right edge in local x        */
+  var START_X    = 380;   /* initial truck x (off-screen right) */
+  var EXIT_X     = -(TRUCK_W + 20); /* fully off-screen left  */
+
+  var DRIVE_IN_SPD  = 260; /* px / s */
+  var DRIVE_OUT_SPD = 200; /* px / s (heavier, just loaded)    */
+  var WHEEL_CIRC    = 2 * Math.PI * 11; /* ≈ 69.1 px          */
+
+  function buildInstance(ids) {
+    var truck  = document.getElementById(ids.truck);
+    var fwh    = document.getElementById(ids.fwh);
+    var rwh    = document.getElementById(ids.rwh);
+    var jr     = document.getElementById(ids.jr);
+    var brand  = document.getElementById(ids.brand);
+
+    var busy      = false;
+    var wheelTwn  = null;
+    var tl        = null;
+
+    function startWheels(spd) {
+      if (wheelTwn) wheelTwn.kill();
+      /* Truck moves left → wheels rotate clockwise (+ve in SVG) */
+      wheelTwn = gsap.to([fwh, rwh], {
+        rotation: '+=360',
+        duration: WHEEL_CIRC / spd,
+        ease: 'none', repeat: -1,
+        transformOrigin: '0 0'
+      });
+    }
+    function stopWheels() {
+      if (wheelTwn) { wheelTwn.kill(); wheelTwn = null; }
+    }
+
+    function reset() {
+      busy = false;
+      stopWheels();
+      if (tl) { tl.kill(); tl = null; }
+      gsap.set(truck, { x: START_X, y: 0 });
+      gsap.set([fwh, rwh], { rotation: 0 });
+      gsap.set(jr, { y: 0, scaleY: 1, opacity: 1, transformOrigin: '50% 50%' });
+    }
+
+    function trigger() {
+      if (busy) return;
+      busy = true;
+
+      /*
+       * STOP_X: position truck so bed centre sits over text centre.
+       * Measure text width live (font may not be loaded on first run).
+       */
+      var textW   = 110; /* fallback */
+      var textX   = 2;   /* text starts at SVG x=2 */
+      try {
+        var bb  = jr.getBBox();
+        if (bb.width > 0) { textW = bb.width; textX = bb.x; }
+      } catch(e) {}
+      var textCx  = textX + textW / 2;
+      var bedCx   = (BED_START + BED_END) / 2; /* local ≈ 119 */
+      var STOP_X  = Math.round(textCx - bedCx); /* truck group x so bed centres on text */
+
+      var driveInDur  = (START_X - STOP_X) / DRIVE_IN_SPD;
+      var driveOutDur = Math.abs(EXIT_X - STOP_X) / DRIVE_OUT_SPD;
+
+      tl = gsap.timeline({ onComplete: reset });
+
+      /* ── 1. DRIVE IN — decelerates to stop ── */
+      tl.call(function () { startWheels(DRIVE_IN_SPD); });
+      tl.to(truck, { x: STOP_X, duration: driveInDur, ease: 'power2.out' });
+
+      /* ── 2. LOAD — text sinks into open bed ── */
+      tl.call(stopWheels);
+      tl.to({}, { duration: 0.08 }); /* settle tick */
+      tl.to(jr, {
+        y: 6,
+        scaleY: 0.80,
+        opacity: 0,
+        duration: 0.42,
+        ease: 'power2.in',
+        transformOrigin: '50% 50%'
+      });
+      tl.to({}, { duration: 0.22 }); /* loaded pause */
+
+      /* ── 3. DRIVE OUT — accelerates from rest, carrying load ── */
+      tl.call(function () { startWheels(DRIVE_OUT_SPD); });
+      tl.to(truck, { x: EXIT_X, duration: driveOutDur, ease: 'power2.in' });
+
+      /* ── 4. RESET & TEXT RETURNS ── */
+      tl.call(stopWheels);
+      tl.set(truck, { x: START_X });
+      tl.set([fwh, rwh], { rotation: 0 });
+      tl.set(jr, { y: 0, scaleY: 1, opacity: 0 });
+      tl.to(jr, { opacity: 1, duration: 0.36, ease: 'power2.out', delay: 0.32 });
+    }
+
+    brand.addEventListener('mouseenter', trigger);
+    return { trigger, reset };
+  }
+
+  var dark = buildInstance({
+    truck: 'truck-dark', fwh: 'fwh-d', rwh: 'rwh-d', jr: 'jr-dark', brand: 'brand-dark'
+  });
+  var light = buildInstance({
+    truck: 'truck-light', fwh: 'fwh-l', rwh: 'rwh-l', jr: 'jr-light', brand: 'brand-light'
+  });
+
+  window.triggerBoth = function () {
+    dark.reset();
+    light.reset();
+    setTimeout(function () {
+      dark.trigger();
+      setTimeout(light.trigger, 350);
+    }, 80);
+  };
+
+}());
+</script>
+</body>
+</html>
